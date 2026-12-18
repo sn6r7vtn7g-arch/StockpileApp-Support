@@ -1,256 +1,520 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StockpileApp Privacy Policy / 宝宝囤隐私政策</title>
-<style>
-  body { font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 20px; color: #333; line-height: 1.8; }
-  h1 { font-size: 24px; color: #FF9500; }
-  h2 { font-size: 18px; margin-top: 28px; color: #222; }
-  h3 { font-size: 15px; margin-top: 18px; color: #333; }
-  p, li { font-size: 14px; }
-  .updated { color: #777; font-size: 12px; }
-  .section { border-top: 1px solid #eee; margin-top: 28px; padding-top: 8px; }
-  .language-note { padding: 10px 12px; border-radius: 10px; background: #fff7ed; color: #8a4b15; font-size: 13px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StockpileApp · Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #fcfbf7;
+      --panel: #fff;
+      --ink: #193f3b;
+      --text: #385450;
+      --accent: #096857;
+      --soft: #e1f1e9;
+      --line: #d9e3dc;
+      --hint: #526c65;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #112522;
+        --panel: #192f2b;
+        --ink: #f0f7ef;
+        --text: #d1e2d9;
+        --accent: #96e1c7;
+        --soft: #21443b;
+        --line: #39564e;
+        --hint: #b0ccc1;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: auto;
+      padding: 0 clamp(1rem, 5vw, 4rem);
+      max-width: 73rem;
+      background: var(--paper);
+      color: var(--text);
+      font: 1rem/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:hover, summary:hover { color: var(--ink); text-decoration: underline; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    header, .brand, .languages, .actions, footer, summary, .email {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header, footer { justify-content: space-between; gap: .75rem; padding: 1.25rem 0; }
+    .brand { gap: .6rem; color: var(--ink); font-size: 1.12rem; font-weight: 750; }
+    .languages { gap: .25rem; justify-content: center; }
+    .languages a { padding: .55rem .8rem; color: var(--text); font-size: .92rem; border-radius: 2rem; }
+    .languages a:not(:hover), .email:not(:hover), .topics a:not(:hover) { text-decoration: none; }
+    .languages [aria-current] { background: var(--ink); color: var(--paper); font-weight: 650; }
+    .intro { padding: clamp(1.25rem, 4vw, 3rem); background: var(--soft); border-radius: 1.5rem; }
+    .meta, .topics strong { font-size: .88rem; color: var(--hint); font-weight: 600; }
+    h1, h2, h3, summary { margin: 0; color: var(--ink); line-height: 1.4; text-wrap: pretty; }
+    h1 { margin: .45rem 0 .8rem; font-size: clamp(1.8rem, 5vw, 3rem); letter-spacing: -.025em; hyphens: auto; }
+    h2 { font-size: 1.45rem; margin-bottom: 1.1rem; }
+    h3 { font-size: 1.08rem; margin-top: 1.4rem; }
+    p { margin: .45rem 0 0; }
+    .intro p { max-width: 48rem; font-size: 1.06rem; }
+    .actions { gap: 1rem 1.5rem; margin-top: 1.4rem; }
+    .email { flex-wrap: nowrap; background: var(--panel); padding: .65rem 1rem; gap: .6rem; border-radius: .8rem; font-weight: 600; }
+    .email svg { flex-shrink: 0; }
+    .layout { display: grid; grid-template-columns: 24% 1fr; gap: 6%; margin: 2.5rem 0; }
+    .topics { align-self: start; position: sticky; top: 1.5rem; }
+    .topics a { display: block; padding: .55rem 0; font-weight: 550; }
+    .topics strong { display: block; margin-bottom: .6rem; }
+    section { scroll-margin-top: 1.25rem; }
+    section + section { margin-top: 2.25rem; border-top: 1px solid var(--line); padding-top: 2.25rem; }
+    details { background: var(--panel); border: 1px solid var(--line); border-radius: .9rem; margin: .6rem 0; }
+    summary { font-weight: 600; list-style: none; cursor: pointer; padding: 1rem 1.2rem; flex-wrap: nowrap; gap: 1rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: ""; margin-left: auto; flex: 0 0 .48rem; height: .48rem; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    details[open] summary::after { transform: rotate(225deg); }
+    details p { padding: 0 1.2rem 1.2rem; margin: 0; }
+    footer { border-top: 1px solid var(--line); font-size: .92rem; margin-bottom: 1.5rem; }
+    @media (max-width: 48rem) {
+      header { justify-content: center; flex-direction: column; gap: .45rem; padding: .85rem 0; }
+      .languages { gap: 0; }
+      .languages a { font-size: .86rem; padding: .65rem clamp(.27rem, 1.5vw, .7rem); }
+      .layout { display: block; margin: 1.5rem 0; }
+      .topics { position: static; margin-bottom: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: .1rem 1rem; }
+      .topics strong { grid-column: 1 / -1; margin: 0; }
+      .topics a { padding: .45rem 0; border-bottom: 1px solid var(--line); font-size: .94rem; }
+      .email { font-size: .9rem; padding: .7rem .55rem; gap: .4rem; }
+    }
+    @media (max-width: 23rem) {
+      .languages a { font-size: .8rem; padding-inline: .23rem; }
+      .email svg { display: none; }
+      h1:lang(de) { font-size: 1.36rem; }
+      h1:lang(ja) { font-size: 1.35rem; }
+    }
+    @media print {
+      header, footer, .topics, .actions > a:last-child { display: none; }
+      .layout, details > p { display: block; }
+      details::details-content { content-visibility: visible; }
+      h2, h3, summary { break-after: avoid; }
+      .intro { padding: 0; }
+    }
+  </style>
 </head>
-<body>
-<h1>StockpileApp Privacy Policy</h1>
-<p class="updated">Last updated: August 1, 2026</p>
-<p class="language-note">This page is provided in English first for App Review and international users. The Chinese version is included below.</p>
+<body id="top">
+  <header>
+    <div class="brand">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#126958"/>
+        <path fill="#fbf4df" d="M8 16h24v13a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z"/>
+        <path fill="#f9c695" d="M6 14 11 8h18l5 6Z"/>
+        <path fill="#126958" d="M20 28c-2-2-6-4-6-6a3.2 3.2 0 0 1 6-1.6 3.2 3.2 0 0 1 6 1.6c0 2-4 4-6 6Z"/>
+      </svg>
+      StockpileApp
+    </div>
+    <nav class="languages" aria-label="Language" lang="en">
+      <a lang="zh-Hans" hreflang="zh-Hans" href="?lang=zh-Hans#zh-Hans">简体中文</a>
+      <a lang="zh-Hant" hreflang="zh-Hant" href="?lang=zh-Hant#zh-Hant">繁體中文</a>
+      <a lang="en" hreflang="en" href="?lang=en#en">English</a>
+      <a lang="de" hreflang="de" href="?lang=de#de">Deutsch</a>
+      <a lang="ja" hreflang="ja" href="?lang=ja#ja">日本語</a>
+    </nav>
+  </header>
+  <main>
 
-<div class="section" lang="en">
-<h2>Introduction</h2>
-<p>Welcome to StockpileApp. We understand the importance of personal information security. This policy explains how the app collects, uses, stores, and protects your information.</p>
+    <article id="zh-Hans" lang="zh-Hans">
+      <div class="intro">
+        <div class="meta">宝宝囤 3.0.2 (21) · <time datetime="2026-12-19">更新于 2026 年 12 月 19 日</time></div>
+        <h1>隐私政策</h1>
+        <p>你可以决定哪些资料保存在本机、通过 iCloud 同步或与家人共享。如需查询、更正或删除资料，请联系我们。</p>
+        <div class="actions">
+          <a class="email" href="mailto:Stockpilebaby@outlook.com">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="4"/>
+              <path d="m3 6 9 7 9-7"/>
+            </svg>
+            Stockpilebaby@outlook.com
+          </a>
+          <a class="other" href="./support.html?lang=zh-Hans#zh-Hans">帮助与支持</a>
+        </div>
+      </div>
+      <div class="layout">
+        <nav class="topics" aria-label="本页目录">
+          <strong>本页目录</strong>
+          <a href="#zh-Hans-1">记录与存储</a>
+          <a href="#zh-Hans-2">家庭共享</a>
+          <a href="#zh-Hans-3">权限与服务</a>
+          <a href="#zh-Hans-4">保留与删除</a>
+        </nav>
+        <div>
+          <section id="zh-Hans-1">
+            <h2>记录与存储</h2>
+            <h3>你填写的资料有什么用途？</h3>
+            <p>宝宝姓名、生日或预产期、性别、地区、尺码和体重用于建立档案和设置提醒。喂养、睡眠、排泄、辅食、疫苗、成长里程碑、照片和备注用于整理照护记录与摘要。物品名称、数量、价格、批次、有效期和采购相关记录用于 App 内库存管理和补货估算。</p>
+            <h3>记录保存在哪里？</h3>
+            <p>宝宝囤使用 Core Data 在本机保存记录，并使用系统文件保护。启用 iCloud 后，符合条件的记录可通过 Apple CloudKit 同步到你的私有数据库或已加入的家庭共享空间。我们不另设账号系统或服务器托管这些记录。即使共享相关记录，App 内的成长里程碑视频和排泄照片仍只保存在本机。</p>
+            <h3>儿童资料与健康参考</h3>
+            <p>请由父母或法定监护人管理儿童资料，并在取得必要授权后再分享。我们不会有意直接向未满 14 周岁的儿童收集个人信息。如发现儿童未经许可提供了资料，请联系我们。照护与疫苗内容仅供家庭记录和参考，不提供诊断、治疗或医疗建议，也不能作为接种凭证。</p>
+          </section>
+          <section id="zh-Hans-2">
+            <h2>家庭共享</h2>
+            <h3>家人默认能看到什么？</h3>
+            <p>默认共享范围包括家庭库存和关联宝宝的基础资料，如姓名、生日或预产期、当前体重、地区和尺码。纳入家庭共享的库存可能对已接受邀请的家庭成员可见。照护记录（喂养、睡眠、排泄、辅食与疫苗）和成长历史（历次体重、成长照片）默认不共享，可另行开启。</p>
+            <h3>谁能修改和发布？</h3>
+            <p>创建者可在「家庭共享范围」选择可选模块，再重新打开 iCloud 邀请面板应用更改。关闭模块不会收回已同步的历史。编辑权限由 CloudKit 共享设置决定，照护角色和「今天」筛选不会改变权限。家庭名称、成员和共享状态用于管理访问。私人草稿可能同步到你自己的 iCloud，发布交接或共同待办后，所选家庭的成员才可查看相应内容。</p>
+            <h3>邀请码和申请如何处理？</h3>
+            <p>为了传递邀请和审核申请，App 可能在 CloudKit 公共数据库保存家庭标识、邀请码哈希、显示名称、CloudKit 用户与邀请记录标识、状态、时间和加密的共享链接。这些信息与私有照护数据库分开。邀请码过期会限制使用，申请记录不会因此自动删除。请只向预期成员发送链接和邀请码。</p>
+          </section>
+          <section id="zh-Hans-3">
+            <h2>权限与服务</h2>
+            <h3>照片、导入与商品链接</h3>
+            <p>相机和相册用于头像、里程碑和排泄照片。你还可以选择视频和订单截图。截图文字识别、PDF 和文本解析在本机完成。分享扩展会在本机暂存文字或链接，供你确认。查询商品时，App 只访问允许的商城域名，禁用 Cookie 并限制响应大小。商城会收到请求网址和网络信息，请先移除敏感内容。</p>
+            <h3>提醒、日历和小组件</h3>
+            <p>用户提醒由本机安排。CloudKit 可能使用系统后台通知，我们没有自建推送服务器。iOS 26 及以上版本经授权可使用 AlarmKit 设置辅食闹钟。通过系统日历编辑器保存时，事件会写入所选日历，只有勾选后才附带食物名称。请核对日历共享对象。小组件和通知预览可能显示照护或库存信息，可在系统设置中调整锁屏显示或撤销权限。</p>
+            <h3>Apple 服务与诊断</h3>
+            <p>App 通过 Apple 的 StoreKit 核验购买并解锁高级版，我们不会收到完整银行卡号。检查更新时会向 Apple 发送应用标识和可用的商店地区代码。MetricKit 性能摘要保存在本机，只有你主动发送时客服才会收到。App 不使用 HealthKit、CareKit、NFC、第三方分析或广告 SDK，不出售数据，也不跨 App 跟踪你。</p>
+          </section>
+          <section id="zh-Hans-4">
+            <h2>保留与删除</h2>
+            <h3>管理记录和副本</h3>
+            <p>记录通常保留至你删除或重置。可在 App 内修改或删除有权管理的记录，删除操作可能同步到其他设备。CSV、PDF 和图片在本机生成，经你选择发送到指定位置，我们不会自动收到副本。请另行管理导出文件、相册原件和日历事件。</p>
+            <h3>重置本机或退出家庭</h3>
+            <p>「设置 → 数据与隐私 → 重置本地数据」会清除本机应用记录，未同步的更改可能无法恢复。重置或卸载不会清除 iCloud 数据，重新同步时可能再次出现。请另行检查 iCloud 存储。成员退出后，共享数据会从本机移除。创建者删除家庭会停止共享，本机仍可能保留宝宝和物品记录。</p>
+            <h3>联系我们与网页隐私</h3>
+            <p>如要行使隐私权利、撤回同意，或申请删除家庭加入申请记录或支持邮件，请来信。我们会收到你的邮箱地址、正文和附件，用于处理请求。我们可以指导你管理私有 iCloud 数据，无法直接打开你的私有数据库。GitHub Pages 出于安全目的记录访问者 IP 地址。手动选择语言后，本页只在浏览器中保存语言偏好，清除网站数据即可移除。</p>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <a class="other" href="./support.html?lang=zh-Hans#zh-Hans">帮助与支持</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">服务条款</a>
+        <a href="https://www.apple.com/legal/privacy/">Apple 隐私政策</a>
+        <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a>
+        <a href="#top">返回顶部 ↑</a>
+      </footer>
+    </article>
 
-<h2>Information Collection and Use</h2>
-<h3>1. Information You Provide</h3>
-<ul>
-  <li><b>Baby profile information</b>: baby name, birth date, gender, weight, and related profile details, used only for in-app records and recommendations</li>
-  <li><b>Inventory information</b>: item name, category, stock quantity, model, price, and related inventory records, used only for local inventory management</li>
-  <li><b>Family information</b>: family name, members, invitation codes, and sharing status, used only for family sharing features inside the app</li>
-</ul>
+    <article id="zh-Hant" lang="zh-Hant">
+      <div class="intro">
+        <div class="meta">寶寶囤 3.0.2 (21) · <time datetime="2026-12-19">更新於 2026 年 12 月 19 日</time></div>
+        <h1>隱私政策</h1>
+        <p>你可以決定哪些資料儲存在本機、透過 iCloud 同步或與家人共享。如需查詢、更正或刪除資料，請聯絡我們。</p>
+        <div class="actions">
+          <a class="email" href="mailto:Stockpilebaby@outlook.com">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="4"/>
+              <path d="m3 6 9 7 9-7"/>
+            </svg>
+            Stockpilebaby@outlook.com
+          </a>
+          <a class="other" href="./support.html?lang=zh-Hant#zh-Hant">協助與支援</a>
+        </div>
+      </div>
+      <div class="layout">
+        <nav class="topics" aria-label="本頁目錄">
+          <strong>本頁目錄</strong>
+          <a href="#zh-Hant-1">記錄與儲存</a>
+          <a href="#zh-Hant-2">家庭共享</a>
+          <a href="#zh-Hant-3">權限與服務</a>
+          <a href="#zh-Hant-4">保留與刪除</a>
+        </nav>
+        <div>
+          <section id="zh-Hant-1">
+            <h2>記錄與儲存</h2>
+            <h3>你填寫的資料有什麼用途？</h3>
+            <p>寶寶姓名、生日或預產期、性別、地區、尺寸和體重用於建立檔案和設定提醒。餵養、睡眠、排泄、副食品、疫苗、成長里程碑、照片和備註用於整理照護記錄與摘要。物品名稱、數量、價格、批次、有效期和採購相關記錄用於 App 內庫存管理和補貨估算。</p>
+            <h3>記錄儲存在哪裡？</h3>
+            <p>寶寶囤使用 Core Data 在本機儲存記錄，並使用系統檔案保護。啟用 iCloud 後，符合條件的記錄可透過 Apple CloudKit 同步到你的私有資料庫或已加入的家庭共享空間。我們不另設帳號系統或伺服器代管這些記錄。即使共享相關記錄，App 內的成長里程碑影片和排泄照片仍只儲存在本機。</p>
+            <h3>兒童資料與健康參考</h3>
+            <p>請由父母或法定監護人管理兒童資料，並在取得必要授權後再分享。我們不會有意直接向未滿 14 歲的兒童收集個人資訊。如發現兒童未經許可提供了資料，請聯絡我們。照護與疫苗內容僅供家庭記錄和參考，不提供診斷、治療或醫療建議，也不能作為接種憑證。</p>
+          </section>
+          <section id="zh-Hant-2">
+            <h2>家庭共享</h2>
+            <h3>家人預設能看到什麼？</h3>
+            <p>預設共享範圍包括家庭庫存和關聯寶寶的基礎資料，如姓名、生日或預產期、目前體重、地區和尺寸。納入家庭共享的庫存可能對已接受邀請的家庭成員可見。照護記錄（餵食、睡眠、排泄、副食品與疫苗）和成長歷史（歷次體重、成長照片）預設不共享，可另行開啟。</p>
+            <h3>誰能修改和發佈？</h3>
+            <p>建立者可在「家庭共享範圍」選擇可選模組，再重新打開 iCloud 邀請面板套用變更。關閉模組不會收回已同步的歷史。編輯權限由 CloudKit 共享設定決定，照護角色和「今天」篩選不會改變權限。家庭名稱、成員和共享狀態用於管理存取權限。私人草稿可能同步到你自己的 iCloud，發佈交接或共同待辦後，所選家庭的成員才可查看相應內容。</p>
+            <h3>邀請碼和申請如何處理？</h3>
+            <p>為了傳遞邀請和審核申請，App 可能在 CloudKit 公共資料庫儲存家庭識別碼、邀請碼雜湊值、顯示名稱、CloudKit 使用者與邀請記錄識別碼、狀態、時間和加密的共享連結。這些資訊與私有照護資料庫分開。邀請碼過期會限制使用，申請記錄不會因此自動刪除。請只向預期成員傳送連結和邀請碼。</p>
+          </section>
+          <section id="zh-Hant-3">
+            <h2>權限與服務</h2>
+            <h3>照片、匯入與商品連結</h3>
+            <p>相機和相簿用於頭像、里程碑和排泄照片。你還可以選擇影片和訂單截圖。截圖文字辨識、PDF 和文字檔解析在本機完成。分享延伸功能會在本機暫存文字或連結，供你確認。查詢商品時，App 只存取允許的購物網站網域，停用 Cookie 並限制回應大小。商城會收到請求網址和網路資訊，請先移除敏感內容。</p>
+            <h3>提醒、行事曆和小工具</h3>
+            <p>使用者提醒由本機安排。CloudKit 可能使用系統背景通知，我們沒有自建推播伺服器。iOS 26 及以上版本經授權可使用 AlarmKit 設定副食品鬧鐘。透過系統行事曆編輯器儲存時，事件會寫入所選行事曆，只有勾選後才附帶食物名稱。請核對行事曆共享對象。小工具和通知預覽可能顯示照護或庫存資訊，可在系統設定中調整鎖定畫面顯示或撤銷權限。</p>
+            <h3>Apple 服務與診斷</h3>
+            <p>App 透過 Apple 的 StoreKit 核驗購買並解鎖高級版，我們不會收到完整銀行卡號。檢查更新時會向 Apple 傳送 App 識別碼和可用的商店地區代碼。MetricKit 效能摘要儲存在本機，只有你主動傳送時客服才會收到。App 不使用 HealthKit、CareKit、NFC、第三方分析或廣告 SDK，不出售資料，也不跨 App 追蹤你。</p>
+          </section>
+          <section id="zh-Hant-4">
+            <h2>保留與刪除</h2>
+            <h3>管理記錄和副本</h3>
+            <p>記錄通常保留至你刪除或重設。可在 App 內修改或刪除有權管理的記錄，刪除操作可能同步到其他裝置。CSV、PDF 和圖片在本機生成，經你選擇傳送到指定位置，我們不會自動收到副本。請另行管理匯出檔案、相簿原件和行事曆事件。</p>
+            <h3>重設本機或退出家庭</h3>
+            <p>「設定 → 資料與隱私 → 重設本機資料」會清除本機 App 記錄，未同步的變更可能無法恢復。重設或刪除 App不會清除 iCloud 資料，重新同步時可能再次出現。請另行檢查 iCloud 儲存。成員退出後，共享資料會從本機移除。建立者刪除家庭會停止共享，本機仍可能保留寶寶和物品記錄。</p>
+            <h3>聯絡我們與網頁隱私</h3>
+            <p>如要行使隱私權利、撤回同意，或申請刪除家庭加入申請記錄或支援郵件，請來信。我們會收到你的電子郵件地址、正文和附件，用於處理請求。我們可以指導你管理私有 iCloud 資料，無法直接打開你的私有資料庫。GitHub Pages 出於安全目的記錄訪客的 IP 位址。手動選擇語言後，本頁只在瀏覽器中儲存語言偏好，清除網站資料即可移除。</p>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <a class="other" href="./support.html?lang=zh-Hant#zh-Hant">協助與支援</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">服務條款</a>
+        <a href="https://www.apple.com/legal/privacy/">Apple 隱私政策</a>
+        <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a>
+        <a href="#top">返回頂部 ↑</a>
+      </footer>
+    </article>
 
-<h3>2. iCloud Data Sync</h3>
-<ul>
-  <li>When iCloud is enabled, data syncs between devices through Apple CloudKit</li>
-  <li>Synced private and shared app data is stored in your iCloud account or the accepted CloudKit shared database; we do not operate our own servers for this data</li>
-  <li>Inventory information, including item names, quantities, prices, lots, and purchase-related records, is used for in-app inventory management. When iCloud is enabled, this information may sync through Apple CloudKit; inventory included in a shared family may be visible to accepted family members</li>
-  <li>To route family join requests, the app may write limited invite/request metadata to Apple CloudKit Public Database, such as family public identifier, invite-code hash, requester display name, requester user record name, request status, and review time</li>
-  <li>Data transfer and storage are protected by Apple's iCloud and CloudKit security mechanisms</li>
-</ul>
+    <article id="en" lang="en">
+      <div class="intro">
+        <div class="meta">Stockpile Baby 3.0.2 (21) · <time datetime="2026-12-19">Updated December 19, 2026</time></div>
+        <h1>Privacy Policy</h1>
+        <p>Use this guide to decide what to save on your device, sync with iCloud or share with family. Contact us for access, correction or deletion help.</p>
+        <div class="actions">
+          <a class="email" href="mailto:Stockpilebaby@outlook.com">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="4"/>
+              <path d="m3 6 9 7 9-7"/>
+            </svg>
+            Stockpilebaby@outlook.com
+          </a>
+          <a class="other" href="./support.html?lang=en#en">Support</a>
+        </div>
+      </div>
+      <div class="layout">
+        <nav class="topics" aria-label="On this page">
+          <strong>On this page</strong>
+          <a href="#en-1">Records and storage</a>
+          <a href="#en-2">Family sharing</a>
+          <a href="#en-3">Permissions and services</a>
+          <a href="#en-4">Retention and deletion</a>
+        </nav>
+        <div>
+          <section id="en-1">
+            <h2>Records and storage</h2>
+            <h3>What you enter</h3>
+            <p>We use a baby’s name, birth or due date, sex, region, size and weight for profiles and reminders. Feeding, sleep, diaper changes, solid foods, vaccinations, milestones, photos and notes support care histories and summaries. Item names, quantities, prices, lots, expiry dates and purchase-related records help manage stock and estimate when to restock.</p>
+            <h3>Where records live</h3>
+            <p>The app stores records locally using Core Data and iOS file protection. With iCloud, eligible records may sync through Apple CloudKit to your private database or an accepted family share. We do not host these records or run a separate account service. Milestone video files and diaper photos stay on this device in the app, even when the related entry is shared.</p>
+            <h3>Children and health</h3>
+            <p>Parents or legal guardians should manage children’s information and share it only with permission. We do not knowingly collect information directly from children under 14. Contact us if a child sent information without permission. Care and vaccination references are for household use. They do not provide diagnosis, treatment, medical advice or official proof of vaccination.</p>
+          </section>
+          <section id="en-2">
+            <h2>Family sharing</h2>
+            <h3>What members may see</h3>
+            <p>The default scope includes family stock and linked baby profiles, including name, birth or due date, current weight, region and size. With iCloud, inventory included in a shared family may be visible to members who accept the invitation. Care records (feeding, sleep, diaper changes, solid foods and vaccinations) and growth history (weight entries and milestone photos) are optional and off by default.</p>
+            <h3>Who can make changes</h3>
+            <p>The owner chooses optional categories in Family Sharing Scope and reopens the iCloud invitation panel to apply changes. Turning a category off cannot recall synced history. CloudKit permissions govern editing. A care role or Today filter alone does not change access. Family names, membership and sharing status help manage access. Private drafts may sync to your own iCloud. Publishing a handoff or task makes it available to the selected family.</p>
+            <h3>Invitations and requests</h3>
+            <p>For invitations and approval, the app may store a family identifier, code hash, display name, CloudKit user and invitation IDs, status, timestamps and an encrypted share link in the CloudKit public database. This is separate from the private care database. Expiry limits use of a code and does not itself erase the request. Share links and codes only with intended recipients.</p>
+          </section>
+          <section id="en-3">
+            <h2>Permissions and services</h2>
+            <h3>Photos, imports and links</h3>
+            <p>The camera and photo picker support avatars, milestones and diaper photos. Selected videos and order screenshots can also be imported. Screenshot text recognition and PDF or text parsing run on the device. The share extension queues text or links locally for review. Product lookup contacts allowed shops without cookies and limits response size. The shop receives the requested URL and network information. Remove sensitive details before importing.</p>
+            <h3>Notifications, calendars and widgets</h3>
+            <p>Reminders run locally. CloudKit may use background notifications. We run no push server. With permission, food plans can use AlarmKit on iOS 26 or later. Saving via the calendar editor adds an event to your chosen calendar, with food names only if selected. Calendar sharing rules apply. Widgets and notification previews can show care or inventory details. Review lock screen settings and revoke permissions in system Settings.</p>
+            <h3>Apple services and diagnostics</h3>
+            <p>StoreKit checks purchases through Apple to unlock Premium. We never receive your full card number. Update checks send Apple the app ID and, when available, storefront country. MetricKit performance summaries stay local unless you send them to support. The app uses no HealthKit, CareKit, NFC, third-party analytics or advertising SDKs. We do not sell data or track you across apps.</p>
+          </section>
+          <section id="en-4">
+            <h2>Retention and deletion</h2>
+            <h3>Managing records and copies</h3>
+            <p>Records generally remain until deleted or reset. Edit or delete records you control in the app. Deletion may sync to other devices. CSV, PDF and image exports are generated locally and sent to destinations you choose. We receive no automatic copy. Manage exports, original photos and calendar events separately.</p>
+            <h3>Resetting or leaving</h3>
+            <p>Settings → Data &amp; Privacy → Reset Local Data clears local app records. Unsynced changes may be lost. Resetting or uninstalling does not erase iCloud data, which may return. Review iCloud storage separately. Leaving removes shared data from this device. Deleting a family as owner stops sharing but can leave local baby and inventory records.</p>
+            <h3>Contact and website</h3>
+            <p>Email us to exercise your privacy rights, withdraw consent or request deletion of a family join request or support email. We receive your address, message and any attachments to handle your request. We can guide you through private iCloud controls but cannot open your private database. GitHub Pages logs IP addresses for security. The pages save only your language preference in browser storage when you choose a language. Clear site data to remove it.</p>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <a class="other" href="./support.html?lang=en#en">Support</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
+        <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>
+        <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </article>
 
-<h3>3. Local Storage</h3>
-<ul>
-  <li>When iCloud is not enabled, app data is stored only on the device</li>
-</ul>
+    <article id="de" lang="de">
+      <div class="intro">
+        <div class="meta">Baby Stockpile 3.0.2 (21) · <time datetime="2026-12-19">Aktualisiert am 19. Dezember 2026</time></div>
+        <h1>Datenschutzerklärung</h1>
+        <p>Du entscheidest, welche Daten du auf deinem Gerät speicherst, über iCloud synchronisierst oder mit deiner Familie teilst. Bei Fragen zu Auskunft, Berichtigung oder Löschung kannst du uns schreiben.</p>
+        <div class="actions">
+          <a class="email" href="mailto:Stockpilebaby@outlook.com">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="4"/>
+              <path d="m3 6 9 7 9-7"/>
+            </svg>
+            Stockpilebaby@outlook.com
+          </a>
+          <a class="other" href="./support.html?lang=de#de">Hilfe und Support</a>
+        </div>
+      </div>
+      <div class="layout">
+        <nav class="topics" aria-label="Auf dieser Seite">
+          <strong>Auf dieser Seite</strong>
+          <a href="#de-1">Daten und Speicherung</a>
+          <a href="#de-2">Teilen in der Familie</a>
+          <a href="#de-3">Zugriffe und Dienste</a>
+          <a href="#de-4">Aufbewahrung und Löschung</a>
+        </nav>
+        <div>
+          <section id="de-1">
+            <h2>Daten und Speicherung</h2>
+            <h3>Wozu dienen deine Angaben?</h3>
+            <p>Name, Geburtsdatum oder errechneter Termin, Geschlecht, Region, Größe und Gewicht dienen dem Babyprofil und den Erinnerungen. Mahlzeiten, Schlaf, Windelwechsel, Beikost, Impfungen, Meilensteine, Fotos und Notizen fließen in den Pflegeverlauf und in Übersichten ein. Artikel, Mengen, Preise, Chargen, Haltbarkeit und Einkäufe helfen bei der Bestandsverwaltung und der Planung von Nachkäufen.</p>
+            <h3>Wo liegen die Daten?</h3>
+            <p>Die App speichert Einträge lokal mit Core Data und dem Dateischutz von iOS. Über Apple CloudKit können geeignete Daten mit deiner privaten iCloud-Datenbank oder einer angenommenen Familienfreigabe synchronisiert werden. Wir betreiben dafür keinen eigenen Kontodienst oder Server. Videos von Meilensteinen und Fotos zu Windelwechseln bleiben in der App auf diesem Gerät, auch wenn du den Eintrag teilst.</p>
+            <h3>Kinder und Gesundheit</h3>
+            <p>Eltern oder Sorgeberechtigte sollten die Daten ihrer Kinder verwalten und nur mit der nötigen Zustimmung teilen. Wir erheben wissentlich keine Daten direkt von Kindern unter 14 Jahren. Melde dich, falls ein Kind ohne Erlaubnis Daten übermittelt hat. Pflegehinweise und Impfpläne dienen der Orientierung im Alltag. Sie ersetzen weder Diagnose, Behandlung oder ärztliche Beratung noch einen Impfnachweis.</p>
+          </section>
+          <section id="de-2">
+            <h2>Teilen in der Familie</h2>
+            <h3>Was sehen Mitglieder?</h3>
+            <p>Die Freigabe umfasst standardmäßig Familienvorräte und Basisdaten zugeordneter Babys wie Name, Geburts- oder Entbindungstermin, aktuelles Gewicht, Region und Größe. Wer die Einladung annimmt, kann freigegebene Bestände sehen. Pflegeeinträge (Mahlzeiten, Schlaf, Windelwechsel, Beikost und Impfungen) und Entwicklungsdaten (Gewichtsverlauf und Fotos von Meilensteinen) sind standardmäßig von der Freigabe ausgenommen.</p>
+            <h3>Berechtigungen und Entwürfe</h3>
+            <p>Wer die Familie erstellt hat, kann unter „Umfang der Familienfreigabe“ weitere Kategorien wählen und anschließend das iCloud-Einladungsfenster erneut öffnen. Das Deaktivieren holt synchronisierte Einträge nicht zurück. CloudKit regelt die Schreibrechte. Betreuungsrollen und Filter unter „Heute“ ändern diese Rechte nicht. Familienname, Mitgliedschaft und Freigabestatus dienen der Zugriffsverwaltung. Private Entwürfe können mit deiner iCloud synchronisiert werden. Veröffentlichte Übergaben und Aufgaben sind für die ausgewählte Familie bestimmt.</p>
+            <h3>Einladungen und Anfragen</h3>
+            <p>Zur Vermittlung und Prüfung können Familienkennung, Hashwert des Codes, Anzeigename, CloudKit-Kennungen der Beteiligten und der Einladung, Status, Zeitangaben und ein verschlüsselter Freigabelink in der öffentlichen CloudKit-Datenbank liegen. Diese ist von privaten Pflegedaten getrennt. Wenn ein Code abläuft, wird die Anfrage dadurch nicht gelöscht. Gib Codes und Links nur an die vorgesehenen Personen weiter.</p>
+          </section>
+          <section id="de-3">
+            <h2>Zugriffe und Dienste</h2>
+            <h3>Fotos, Importe und Produktlinks</h3>
+            <p>Kamera und Fotoauswahl dienen Profilbildern, Meilensteinen und Fotos zu Windelwechseln. Du kannst auch Videos und Bestellbilder auswählen. Texterkennung sowie PDF- und Textauswertung erfolgen lokal. Die Teilen-Erweiterung speichert Texte oder Links lokal zur Prüfung. Produktabfragen sind auf zugelassene Shops beschränkt, nutzen keine Cookies und begrenzen die Antwortgröße. Der Shop erhält die URL und Verbindungsdaten. Entferne vorab vertrauliche Angaben.</p>
+            <h3>Mitteilungen, Kalender und Widgets</h3>
+            <p>Erinnerungen werden lokal geplant. CloudKit kann Hintergrundmitteilungen verwenden. Wir betreiben keinen Push-Server. Ab iOS 26 sind mit deiner Erlaubnis Beikostwecker über AlarmKit möglich. Im Kalendereditor speicherst du Termine im gewählten Kalender, auf Wunsch mit Lebensmittelnamen. Es gelten dessen Freigaben. Widgets und Vorschauen können Pflege- oder Vorratsdaten zeigen. In den Systemeinstellungen kannst du die Anzeige auf dem Sperrbildschirm ändern und Zugriffe entziehen.</p>
+            <h3>Apple-Dienste und Diagnose</h3>
+            <p>StoreKit prüft Käufe bei Apple, um Premium freizuschalten. Wir erhalten keine vollständige Kartennummer. Bei der Updateprüfung erhält Apple die App-ID und, falls verfügbar, das Land des App Store. MetricKit-Leistungsberichte bleiben lokal, sofern du sie uns nicht sendest. Die App nutzt weder HealthKit, CareKit oder NFC noch Analyse- oder Werbe-SDKs Dritter. Wir verkaufen keine Daten und verfolgen dich nicht über Apps hinweg.</p>
+          </section>
+          <section id="de-4">
+            <h2>Aufbewahrung und Löschung</h2>
+            <h3>Einträge und Kopien</h3>
+            <p>Einträge bleiben in der Regel bis zur Löschung oder zum Zurücksetzen gespeichert. Mit entsprechender Berechtigung kannst du sie bearbeiten oder löschen. Löschungen können auf andere Geräte übertragen werden. CSV-, PDF- und Bildexporte entstehen lokal. Du wählst das Ziel. Wir erhalten keine automatische Kopie. Verwalte Exporte, Originalfotos und Kalendertermine separat.</p>
+            <h3>Zurücksetzen oder austreten</h3>
+            <p>„Einstellungen → Daten &amp; Datenschutz → Lokale Daten zurücksetzen“ löscht lokale Einträge. Nicht synchronisierte Änderungen können verloren gehen. Zurücksetzen und Deinstallieren löschen keine iCloud-Daten. Sie können erneut erscheinen. Prüfe den iCloud-Speicher separat. Beim Austritt werden geteilte Daten vom Gerät entfernt. Wer die Familie löscht, beendet die Freigabe. Lokale Baby- und Artikeldaten können erhalten bleiben.</p>
+            <h3>Kontakt und Website</h3>
+            <p>Schreib uns bei Fragen zu deinen Rechten, zum Widerruf einer Einwilligung oder zur Löschung von Beitrittsanfragen und Support-Mails. Zur Bearbeitung erhalten wir deine E-Mail-Adresse, Nachricht und Anhänge. Wir erklären dir die iCloud-Einstellungen, haben aber keinen direkten Zugriff auf deine private Datenbank. GitHub Pages protokolliert IP-Adressen zur Sicherheit. Die Seiten speichern bei manueller Auswahl nur die Sprache im Browser. Lösche die Websitedaten, um sie zu entfernen.</p>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <a class="other" href="./support.html?lang=de#de">Hilfe und Support</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Nutzungsbedingungen</a>
+        <a href="https://www.apple.com/legal/privacy/">Apple-Datenschutzrichtlinie</a>
+        <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a>
+        <a href="#top">Nach oben ↑</a>
+      </footer>
+    </article>
 
-<h3>4. Device Permissions</h3>
-<ul>
-  <li><b>Camera</b>: used only for taking baby profile photos and milestone photos</li>
-  <li><b>Photo Library</b>: used only for selecting baby profile photos, milestone photos, videos, and order screenshots for item import</li>
-  <li><b>Notifications</b>: used for local inventory, vaccine, weight, daily care, and restock reminders; iCloud sync may use Apple CloudKit system background notifications required by Apple's framework</li>
-</ul>
+    <article id="ja" lang="ja">
+      <div class="intro">
+        <div class="meta">Baby Stockpile 3.0.2 (21) · <time datetime="2026-12-19">2026年12月19日更新</time></div>
+        <h1>プライバシーポリシー</h1>
+        <p>端末に保存する情報や、iCloudで同期する範囲、家族と共有する内容を確認できます。情報の開示、訂正、削除についてはメールでお問い合わせください。</p>
+        <div class="actions">
+          <a class="email" href="mailto:Stockpilebaby@outlook.com">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="4"/>
+              <path d="m3 6 9 7 9-7"/>
+            </svg>
+            Stockpilebaby@outlook.com
+          </a>
+          <a class="other" href="./support.html?lang=ja#ja">サポート</a>
+        </div>
+      </div>
+      <div class="layout">
+        <nav class="topics" aria-label="目次">
+          <strong>目次</strong>
+          <a href="#ja-1">記録と保存場所</a>
+          <a href="#ja-2">家族との共有</a>
+          <a href="#ja-3">アクセス許可とサービス</a>
+          <a href="#ja-4">保持と削除</a>
+        </nav>
+        <div>
+          <section id="ja-1">
+            <h2>記録と保存場所</h2>
+            <h3>入力した情報の用途</h3>
+            <p>赤ちゃんの名前、生年月日または出産予定日、性別、地域、サイズ、体重をプロフィールやリマインダーに使います。授乳、睡眠、排泄、離乳食、予防接種、成長の節目、写真、メモは育児の記録や集計に使います。品名、数量、価格、ロット、使用期限、購入履歴は在庫の管理と補充時期の見積もりに使います。</p>
+            <h3>保存と同期</h3>
+            <p>アプリはCore DataとiOSのファイル保護機能を使って端末内に記録を保存します。iCloudを有効にすると、対象の記録はAppleのCloudKitを通じて個人用データベースや参加した家族の共有領域と同期される場合があります。独自のアカウントや保管用サーバーは設けていません。記録を共有しても、アプリ内の成長動画と排泄記録の写真はこの端末にのみ保存されます。</p>
+            <h3>お子さまの情報と健康に関する注意</h3>
+            <p>お子さまの情報は保護者が管理し、必要な同意を得てから共有してください。14歳未満のお子さまから意図的に個人情報を直接収集することはありません。お子さまが無断で情報を送信した場合はご連絡ください。育児や予防接種の情報は家庭での参考用です。診断、治療、医学的助言は提供せず、接種証明書としても使えません。</p>
+          </section>
+          <section id="ja-2">
+            <h2>家族との共有</h2>
+            <h3>最初から共有される情報</h3>
+            <p>家族の在庫と、紐づけられた赤ちゃんの名前、誕生日や出産予定日、現在の体重、地域、サイズなどの基本情報が対象です。招待を受け入れた家族は共有対象の在庫を閲覧できます。日々のケア記録（授乳、睡眠、排泄、離乳食、予防接種）や過去の体重、成長写真などの履歴は初期設定では共有されません。</p>
+            <h3>権限と下書き</h3>
+            <p>家族の作成者が「家族共有の範囲」で項目を選び、iCloudの招待画面を開き直すと変更を適用できます。オフにしても同期済みの履歴は回収できません。編集権限はCloudKitの共有設定で決まり、育児の役割や「今日」の絞り込みでは変わりません。家族の名称、メンバー、共有状況はアクセス管理に使います。個人の下書きは自分のiCloudに同期される場合があります。引き継ぎや共同タスクを公開すると選択した家族が閲覧できます。</p>
+            <h3>招待と参加申請</h3>
+            <p>招待と承認のため、家族の識別子、コードのハッシュ値、表示名、CloudKitのユーザーや招待の識別子、状態、日時、暗号化した共有リンクをCloudKitの公開データベースに保存する場合があります。個人のケア記録とは別に扱います。コードの期限が切れても申請記録は自動削除されません。招待する相手だけにコードやリンクを渡してください。</p>
+          </section>
+          <section id="ja-3">
+            <h2>アクセス許可とサービス</h2>
+            <h3>写真、取り込み、商品リンク</h3>
+            <p>カメラや写真選択機能はプロフィール、成長の節目、排泄の写真に使います。動画や注文画面の画像も選択できます。画像の文字認識、PDFやテキストの解析は端末内で行います。共有機能から受け取ったテキストやリンクは確認用に端末に一時保存します。商品検索は許可した通販サイトに限り、Cookieを使わず応答サイズを制限します。サイトにはURLと通信情報が届くため、機密情報は事前に除いてください。</p>
+            <h3>通知、カレンダー、ウィジェット</h3>
+            <p>リマインダーは端末で設定します。CloudKitがバックグラウンド通知を使うことがあります。独自のプッシュ通知サーバーはありません。iOS 26以降では許可するとAlarmKitで離乳食のアラームを設定できます。カレンダーの編集画面で保存した予定には、選択時のみ食材名が入ります。保存先の共有範囲を確認してください。ウィジェットや通知に育児や在庫の情報が表示される場合があります。端末の設定でロック画面の表示変更や許可の取り消しができます。</p>
+            <h3>Appleのサービスと診断</h3>
+            <p>StoreKitで購入を確認し、プレミアム機能を有効にします。カード番号全体は受け取りません。更新の確認時にはアプリIDと、取得できる場合はストアの国や地域をAppleに送ります。MetricKitの性能レポートは自分で送信しない限り端末に残ります。HealthKit、CareKit、NFC、外部の分析・広告SDKは使いません。データの販売やアプリをまたぐ追跡も行いません。</p>
+          </section>
+          <section id="ja-4">
+            <h2>保持と削除</h2>
+            <h3>記録とコピーの管理</h3>
+            <p>記録は通常、削除やリセットまで保存されます。権限のある記録はアプリで編集・削除できます。削除がほかの端末に反映されることがあります。CSV、PDF、画像は端末で作成し、選択した宛先に送ります。自動的に当方に送信されることはありません。書き出したファイル、元の写真、カレンダーの予定は個別に管理してください。</p>
+            <h3>リセットと家族からの退出</h3>
+            <p>「設定 → データとプライバシー → ローカルデータをリセット」で端末内の記録が消え、未同期の変更を失うおそれがあります。リセットやアンインストール後もiCloudのデータは残り、再表示されることがあります。iCloudストレージを別途確認してください。家族から退出すると共有データが端末から消えます。作成者が家族を削除すると共有は停止しますが、赤ちゃんや物品の記録は端末に残ることがあります。</p>
+            <h3>お問い合わせとウェブサイト</h3>
+            <p>権利の行使、同意の撤回、参加申請やサポートメールの削除についてはご連絡ください。対応のためメールアドレス、本文、添付ファイルを受け取ります。個人のiCloudの操作をご案内できますが、個人用データベースを直接開くことはできません。GitHub Pagesは安全のためIPアドレスを記録します。このページは手動で選択した言語だけをブラウザに保存します。サイトデータを消去すると削除できます。</p>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <a class="other" href="./support.html?lang=ja#ja">サポート</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約</a>
+        <a href="https://www.apple.com/legal/privacy/">Appleのプライバシーポリシー</a>
+        <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a>
+        <a href="#top">先頭に戻る ↑</a>
+      </footer>
+    </article>
+  </main>
+  <script>
+    // Without JavaScript the links jump to the complete translated articles below.
+    const languages = [...document.querySelectorAll('.languages a')];
+    const supported = languages.map(link => link.lang);
+    function matchLanguage(tag) {
+      const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
+      if (base !== 'zh') return supported.find(lang => lang === base);
+      if (parts.includes('hans')) return 'zh-Hans';
+      return parts.some(part => ['hant', 'tw', 'hk', 'mo'].includes(part)) ? 'zh-Hant' : 'zh-Hans';
+    }
 
-<h3>5. Item Import</h3>
-<ul>
-  <li>E-commerce link import is used only to help identify item names, source platforms, and possible quantity information</li>
-  <li>Import requests are limited to allowed e-commerce domains, use an ephemeral network session without cookies, and limit response size</li>
-  <li>Order screenshot and photo import use on-device text recognition (OCR) to extract item names, quantities, and expiry dates from images you select; images and recognized text are processed on your device and are not uploaded to our servers</li>
-  <li>PDF and text-file import parse locally; no document content is sent off-device</li>
-  <li>Please do not paste or select images, text, or files containing passwords, payment details, ID numbers, or other sensitive information</li>
-</ul>
+    const key = 'stockpile.support.language';
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    const requested = new URLSearchParams(location.search).get('lang');
+    const target = document.getElementById(location.hash.slice(1))?.closest('article');
+    const preferred = navigator.languages || [navigator.language];
+    const chosen = [requested, target?.lang, saved, ...preferred].filter(Boolean)
+      .map(matchLanguage).find(Boolean) || 'en';
 
-<h3>6. Family Sharing Permissions</h3>
-<ul>
-  <li>The family creator (owner) sends an Apple iCloud sharing invitation through the system share sheet (Messages, Mail, AirDrop). Family members join by accepting the invitation and signing in to their own Apple ID</li>
-  <li>Members invited to a family can view the records that the owner includes in iCloud family sharing. Household inventory and basic family collaboration are the primary shared scope</li>
-  <li>Feeding, sleep, diaper, weight, vaccine, growth photos, and sensitive care notes are not added to family sharing by default. The owner can opt into specific modules using the Family Sharing Scope card; turning a module off prevents future share preparations from including that module, but already-synced records may remain visible until the owner removes them</li>
-  <li>The owner can stop sharing or delete the family at any time; stopping sharing will revoke the member's access on their next sync and remove shared records from the member's view</li>
-  <li>Members can leave a shared family at any time; leaving the family does not delete records owned by the member on the member's own device</li>
-  <li>Family sharing is governed by Apple's iCloud and CloudKit security; we do not host family data on our own servers</li>
-</ul>
-
-<h3>7. Data Export</h3>
-<ul>
-  <li>You can export your own records (feeding, sleep, diaper, weight, vaccine, solid food, inventory) as CSV or PDF from inside the app</li>
-  <li>Exports are generated on-device and saved or shared through standard iOS share mechanisms you choose</li>
-  <li>Exports do not include other family members' private records; only records you have created or that have been shared with you</li>
-  <li>We do not receive copies of your exports</li>
-</ul>
-
-<h3>8. Unused System Capabilities</h3>
-<ul>
-  <li>The app does not use HealthKit or CareKit APIs</li>
-  <li>The app does not use NFC and does not require external hardware pairing</li>
-  <li>The app does not operate a custom APNs server and does not store device tokens; user reminders are scheduled locally on the device</li>
-  <li>The app does not integrate third-party analytics, advertising, attribution, or social media SDKs</li>
-</ul>
-
-<h3>9. Lifestyle and Health References</h3>
-<ul>
-  <li>Weight, vaccine, feeding, solid food, diaper, and baby care content is used only for lifestyle records, reminders, and general reference</li>
-  <li>The app does not provide medical diagnosis, treatment, or professional medical advice</li>
-  <li>Vaccine schedule data is sourced from official public health authorities and reference sources (for example CDC, UK public health sources, China NIP, and WHO reference data) and is labelled with source information and last-reviewed metadata where available; the app is a reminder and tracking tool, not an authoritative vaccination record</li>
-  <li>Please consult a doctor, vaccination clinic, or qualified professional when making health-related decisions</li>
-</ul>
-
-<h3>10. Premium Purchases</h3>
-<ul>
-  <li>Premium purchases and subscriptions are processed by Apple through StoreKit and the App Store</li>
-  <li>We do not receive or store your full payment card information</li>
-  <li>Purchase status is used only to unlock premium features on your devices and follows the Apple ID that made the purchase; family data sharing does not automatically share Premium entitlement across Apple IDs</li>
-</ul>
-
-<h2>Data Security</h2>
-<p>Data storage and synchronization rely on Apple's local storage, iCloud, and CloudKit security mechanisms. The app does not use third-party analytics or advertising SDKs and does not sell your data. The app may store Apple MetricKit performance summaries locally on your device for diagnostics; these summaries are not uploaded to our servers and are only available to support if you choose to share them. All data at rest is protected by Apple's file protection (NSFileProtectionCompleteUntilFirstUserAuthentication).</p>
-
-<h2>Third-Party Services</h2>
-<p>The app does not integrate third-party analytics, advertising, attribution, or social media SDKs. Apple frameworks used: CoreData, CloudKit, StoreKit, UserNotifications, Vision (on-device text recognition), PhotosUI, and MetricKit. Each framework is governed by Apple's respective privacy terms.</p>
-
-<h2>Data Deletion</h2>
-<p>You can delete individual data records inside the app at any time. In addition:</p>
-<ul>
-  <li><b>Local reset</b>: Settings → Data Management → "Reset Local Data" deletes the Core Data store, App Group preferences, and local caches from this device. iCloud-synced data may still exist in your iCloud account unless separately deleted (see below)</li>
-  <li><b>Family deletion</b>: Family owners can delete a family from the family detail screen. This stops the iCloud share and removes the shared database; private (non-shared) records remain in the owner's iCloud account</li>
-  <li><b>Family membership</b>: Members can leave a shared family. After leaving, records you created remain on your device and in your private iCloud; shared records you received are removed</li>
-  <li><b>App uninstall</b>: Uninstalling the app removes all local app data from the device. iCloud-synced data may persist in your iCloud account until you delete it via Settings → Apple ID → iCloud → Manage Storage → StockpileApp, or by deleting your iCloud account</li>
-  <li><b>Deletion help</b>: To request help deleting app data associated with your Apple ID, contact us at <a href="mailto:Stockpilebaby@outlook.com">Stockpilebaby@outlook.com</a>. Because private iCloud data is controlled by your Apple ID, we will guide you through the available in-app and iCloud deletion steps rather than accessing your private database directly</li>
-</ul>
-
-<h2>Regional Compliance</h2>
-<p>The app is designed for use by parents and legal guardians. We do not knowingly collect personal information directly from children. Depending on your jurisdiction:</p>
-<ul>
-  <li><b>United States (COPPA)</b>: Baby and child-related data is treated as if collected from a child under 13; the app is intended to be used by parents or guardians, not directly by children</li>
-  <li><b>European Economic Area / United Kingdom (GDPR)</b>: The legal basis for processing baby and family data is the legitimate interest of the parent or guardian who uses the app to manage household inventory and care records. You may request access, correction, or deletion of your data at any time</li>
-  <li><b>Other regions</b>: If your local regulations require specific consent for storing child-related data, please use the app in line with your local requirements and contact us for data deletion requests</li>
-</ul>
-
-<h2>Children's Privacy</h2>
-<p>The app is designed to be used by parents or legal guardians, not directly by children under 14. Baby and child-related data should be entered and managed by a parent or legal guardian. We do not knowingly collect personal information directly from children under 14. If you believe a child has provided personal information without parental consent, contact <a href="mailto:Stockpilebaby@outlook.com">Stockpilebaby@outlook.com</a> and we will assist with deletion.</p>
-
-<h2>Contact Us</h2>
-<p>For privacy questions, data access requests, or deletion requests, contact: <a href="mailto:Stockpilebaby@outlook.com">Stockpilebaby@outlook.com</a></p>
-<p>For support, see the in-app Settings → Help section.</p>
-</div>
-
-<div class="section" lang="zh-Hans">
-<h1>宝宝囤（StockpileApp）隐私政策</h1>
-<p class="updated">最后更新：2026年8月1日</p>
-
-<h2>引言</h2>
-<p>欢迎使用宝宝囤。我们深知个人信息安全的重要性，本政策说明我们如何收集、使用和保护您的信息。</p>
-
-<h2>信息收集与使用</h2>
-<h3>1. 用户主动提供的信息</h3>
-<ul>
-  <li><b>宝宝档案信息</b>：宝宝姓名、出生日期、性别、体重等，仅用于 App 内记录和推荐</li>
-  <li><b>物品信息</b>：物品名称、分类、库存数量、型号、价格和相关库存记录，仅用于本地库存管理</li>
-  <li><b>家庭信息</b>：家庭名称、成员信息、邀请码和共享状态，仅用于 App 内家庭共享功能</li>
-</ul>
-
-<h3>2. iCloud 数据同步</h3>
-<ul>
-  <li>启用 iCloud 后，数据通过 Apple CloudKit 在多设备间同步</li>
-  <li>同步的私有和共享 App 数据存储在你的 iCloud 账户或已接受的 CloudKit 共享数据库中，我们不使用自有服务器托管这些数据</li>
-  <li>物品名称、库存数量、价格、批次和采购相关记录用于 App 内库存管理。启用 iCloud 后，这些信息可能通过 Apple CloudKit 在设备间同步；纳入家庭共享的库存可能对已接受邀请的家庭成员可见</li>
-  <li>为了转发家庭加入申请，App 可能会向 Apple CloudKit Public Database 写入有限的邀请码/申请元数据，例如家庭公开标识、邀请码哈希、申请人显示名称、申请人用户记录名、申请状态和审核时间</li>
-  <li>数据传输和存储受 Apple iCloud 与 CloudKit 安全机制保护</li>
-</ul>
-
-<h3>3. 本地存储</h3>
-<ul>
-  <li>未启用 iCloud 时，App 数据仅存储在设备本地</li>
-</ul>
-
-<h3>4. 设备权限</h3>
-<ul>
-  <li><b>相机</b>：仅用于拍摄宝宝头像和成长里程碑照片</li>
-  <li><b>相册</b>：仅用于选择宝宝头像、成长照片、视频和用于导入物品的订单截图</li>
-  <li><b>通知</b>：用于本地库存、疫苗、称重和日常提醒；iCloud 同步会使用 Apple CloudKit 所需的系统后台通知</li>
-</ul>
-
-<h3>5. 物品导入</h3>
-<ul>
-  <li>电商链接导入仅用于帮助识别物品名称、平台来源和可能的数量信息</li>
-  <li>导入请求限制在允许的电商域名，使用不保存 Cookie 的临时网络会话，并限制响应大小</li>
-  <li>订单截图和照片导入使用设备本机文字识别（OCR）从你选择的图片中提取物品名称、数量和到期日；图片和识别结果在设备上处理，不会上传到我们的服务器</li>
-  <li>PDF 和文本文件导入均在本地解析，不向外部服务器发送文件内容</li>
-  <li>请不要粘贴或选择包含密码、付款信息、身份证号或其他敏感内容的文本、图片或文件</li>
-</ul>
-
-<h3>6. 家庭共享权限</h3>
-<ul>
-  <li>家庭创建者（owner）通过系统分享面板（信息、邮件、隔空投送）发出 Apple iCloud 共享邀请；家庭成员接受邀请并登录自己的 Apple ID 即可加入</li>
-  <li>受邀加入家庭的成员可以查看创建者纳入 iCloud 家庭共享的记录；家庭库存和基础协作是主要共享范围</li>
-  <li>喂养、睡眠、排泄、体重、疫苗、成长照片和敏感照护备注默认不会进入家庭共享。创建者可以通过「家庭共享范围」卡片选择特定模块；关闭某个模块后，下次共享准备将不再包含该模块，但已同步的记录可能仍可见，直到创建者手动删除</li>
-  <li>创建者可以随时停止共享或删除家庭；停止共享后，成员的下次同步将撤销访问权限并从其视图移除共享记录</li>
-  <li>成员可以随时退出已加入的家庭；退出家庭不会删除成员自己设备上由该成员创建的记录</li>
-  <li>家庭共享由 Apple 的 iCloud 和 CloudKit 安全机制保障，我们不在自有服务器托管家庭数据</li>
-</ul>
-
-<h3>7. 数据导出</h3>
-<ul>
-  <li>你可以从 App 内导出自己创建的记录（喂养、睡眠、排泄、体重、疫苗、辅食、库存）为 CSV 或 PDF</li>
-  <li>导出内容在设备本地生成，通过 iOS 标准分享机制保存或转发</li>
-  <li>导出内容不包含其他家庭成员的私密记录；仅包含你创建或已与你共享的记录</li>
-  <li>我们不会收到你导出的副本</li>
-</ul>
-
-<h3>8. 未使用的系统能力</h3>
-<ul>
-  <li>本 App 不使用 HealthKit 或 CareKit API</li>
-  <li>本 App 不使用 NFC，也不需要外部硬件配对</li>
-  <li>本 App 不使用自建 APNs 服务端，不保存 device token；用户提醒均由设备本地调度</li>
-  <li>本 App 不集成任何第三方分析、广告、归因或社交媒体 SDK</li>
-</ul>
-
-<h3>9. 生活记录和健康参考</h3>
-<ul>
-  <li>体重、疫苗、喂养、辅食、排泄和照护内容仅用于生活记录、提醒和一般参考</li>
-  <li>本 App 不提供医疗诊断、治疗或专业医疗建议</li>
-  <li>疫苗计划数据来自各国公共卫生权威机构和参考来源（例如中国 NIP、美国 CDC、英国公共卫生来源和 WHO 参考数据），并在可用时标注数据来源和最后核对信息；本 App 是提醒和记录工具，不是权威接种证明</li>
-  <li>涉及健康决策时，请咨询医生、接种门诊或具备资质的专业人员</li>
-</ul>
-
-<h3>10. 高级版购买</h3>
-<ul>
-  <li>高级版购买和订阅由 Apple 通过 StoreKit 和 App Store 处理</li>
-  <li>我们不会接收或保存您的完整付款卡信息</li>
-  <li>购买状态仅用于在你的设备上解锁高级功能，并跟随发起购买的 Apple ID；家庭数据共享不会自动跨 Apple ID 共享高级版权益</li>
-</ul>
-
-<h2>数据安全</h2>
-<p>数据保存和同步依赖 Apple 提供的本地存储、iCloud 和 CloudKit 安全机制。本 App 不使用第三方分析或广告 SDK，也不会出售你的数据。App 可能会在你的设备本地保存 Apple MetricKit 性能摘要用于诊断；这些摘要不会上传到我们的服务器，只有在你主动选择分享给客服时才会用于支持排查。所有静态数据由 Apple 的文件保护机制（NSFileProtectionCompleteUntilFirstUserAuthentication）保护。</p>
-
-<h2>第三方服务</h2>
-<p>本 App 不集成任何第三方分析、广告、归因或社交媒体 SDK。使用的 Apple 框架：CoreData、CloudKit、StoreKit、UserNotifications、Vision（设备本机文字识别）、PhotosUI 和 MetricKit。各框架分别遵循 Apple 的隐私条款。</p>
-
-<h2>数据删除</h2>
-<p>你可以在 App 内随时删除单个数据记录。除此之外：</p>
-<ul>
-  <li><b>本机重置</b>：设置 → 数据管理 → 「重置本地数据」会删除本设备的 Core Data 存储、App Group 偏好和本地缓存。iCloud 同步的数据仍可能存在于你的 iCloud 账户，除非另行删除（见下）</li>
-  <li><b>删除家庭</b>：家庭创建者可以在家庭详情页删除家庭。这会停止 iCloud 共享并移除共享数据库；私有（非共享）记录保留在创建者的 iCloud 账户</li>
-  <li><b>退出家庭</b>：成员可以随时退出已加入的家庭。退出后，你在自己设备上创建的记录仍保留在你的私有 iCloud；你接收到的共享记录会被移除</li>
-  <li><b>卸载 App</b>：卸载 App 会移除本机的所有 App 数据。iCloud 同步的数据可能仍存在于你的 iCloud 账户，可通过「设置 → Apple ID → iCloud → 管理存储 → StockpileApp」删除，或删除整个 iCloud 账户</li>
-  <li><b>删除协助</b>：如需请求协助删除与你的 Apple ID 相关的 App 数据，请联系 <a href="mailto:Stockpilebaby@outlook.com">Stockpilebaby@outlook.com</a>。由于 iCloud 私有数据由你的 Apple ID 控制，我们会指导你完成 App 内和 iCloud 中可用的删除步骤，而不是直接访问你的私人数据库</li>
-</ul>
-
-<h2>地区合规</h2>
-<p>本 App 设计供父母或法定监护人使用。我们不有意直接收集儿童的个人信息。根据你所在的司法管辖区：</p>
-<ul>
-  <li><b>美国（COPPA）</b>：宝宝和儿童相关数据被视为 13 岁以下儿童数据；本 App 仅供父母或监护人使用，不直接面向儿童</li>
-  <li><b>欧洲经济区 / 英国（GDPR）</b>：处理宝宝和家庭数据的法律依据是父母或监护人使用本 App 管理家庭库存和照护记录的合法利益。你可随时请求访问、更正或删除你的数据</li>
-  <li><b>其他地区</b>：如果你所在地区的法规对儿童相关数据存储有特定同意要求，请按当地要求使用本 App，并联系我们处理数据删除请求</li>
-</ul>
-
-<h2>儿童隐私</h2>
-<p>本 App 设计供父母或监护人使用，不直接面向 14 岁以下儿童。宝宝和儿童相关数据应由父母或法定监护人输入和管理。我们不有意直接收集 14 岁以下儿童的个人信息。如果你认为有儿童在无父母同意的情况下提供了个人信息，请联系 <a href="mailto:Stockpilebaby@outlook.com">Stockpilebaby@outlook.com</a>，我们将协助删除。</p>
-
-<h2>联系我们</h2>
-<p>如有隐私问题、数据访问请求或删除请求，请联系：<a href="mailto:Stockpilebaby@outlook.com">Stockpilebaby@outlook.com</a></p>
-<p>如需支持，请见 App 内「设置 → 帮助」。</p>
-</div>
+    document.documentElement.lang = chosen;
+    for (const article of document.querySelectorAll('article')) {
+      article.hidden = article.lang !== chosen;
+      if (!article.hidden) document.title = article.querySelector('h1').textContent + ' · StockpileApp';
+    }
+    for (const link of languages) {
+      if (link.lang === chosen) link.setAttribute('aria-current', 'true');
+      link.hash = '';
+      link.addEventListener('click', () => {
+        try { localStorage.setItem(key, link.lang); } catch {}
+      });
+    }
+    for (const link of document.querySelectorAll('.other')) link.hash = '';
+  </script>
 </body>
 </html>

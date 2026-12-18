@@ -1,111 +1,635 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>宝宝囤 StockpileApp Support</title>
+  <title>StockpileApp · Support</title>
   <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #fcfbf7;
+      --panel: #fff;
+      --ink: #193f3b;
+      --text: #385450;
+      --accent: #096857;
+      --soft: #e1f1e9;
+      --line: #d9e3dc;
+      --hint: #526c65;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #112522;
+        --panel: #192f2b;
+        --ink: #f0f7ef;
+        --text: #d1e2d9;
+        --accent: #96e1c7;
+        --soft: #21443b;
+        --line: #39564e;
+        --hint: #b0ccc1;
+      }
+    }
+    * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #2f2a27;
-      background: #fff8f4;
-      line-height: 1.6;
+      margin: auto;
+      padding: 0 clamp(1rem, 5vw, 4rem);
+      max-width: 73rem;
+      background: var(--paper);
+      color: var(--text);
+      font: 1rem/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      overflow-wrap: anywhere;
     }
-    main {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 40px 20px;
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:hover, summary:hover { color: var(--ink); text-decoration: underline; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    header, .brand, .languages, .actions, footer, summary, .email {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
     }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 32px;
+    header, footer { justify-content: space-between; gap: .75rem; padding: 1.25rem 0; }
+    .brand { gap: .6rem; color: var(--ink); font-size: 1.12rem; font-weight: 750; }
+    .languages { gap: .25rem; justify-content: center; }
+    .languages a { padding: .55rem .8rem; color: var(--text); font-size: .92rem; border-radius: 2rem; }
+    .languages a:not(:hover), .email:not(:hover), .topics a:not(:hover) { text-decoration: none; }
+    .languages [aria-current] { background: var(--ink); color: var(--paper); font-weight: 650; }
+    .intro { padding: clamp(1.25rem, 4vw, 3rem); background: var(--soft); border-radius: 1.5rem; }
+    .meta, .topics strong { font-size: .88rem; color: var(--hint); font-weight: 600; }
+    h1, h2, h3, summary { margin: 0; color: var(--ink); line-height: 1.4; text-wrap: pretty; }
+    h1 { margin: .45rem 0 .8rem; font-size: clamp(1.8rem, 5vw, 3rem); letter-spacing: -.025em; hyphens: auto; }
+    h2 { font-size: 1.45rem; margin-bottom: 1.1rem; }
+    h3 { font-size: 1.08rem; margin-top: 1.4rem; }
+    p { margin: .45rem 0 0; }
+    .intro p { max-width: 48rem; font-size: 1.06rem; }
+    .actions { gap: 1rem 1.5rem; margin-top: 1.4rem; }
+    .email { flex-wrap: nowrap; background: var(--panel); padding: .65rem 1rem; gap: .6rem; border-radius: .8rem; font-weight: 600; }
+    .email svg { flex-shrink: 0; }
+    .layout { display: grid; grid-template-columns: 24% 1fr; gap: 6%; margin: 2.5rem 0; }
+    .topics { align-self: start; position: sticky; top: 1.5rem; }
+    .topics a { display: block; padding: .55rem 0; font-weight: 550; }
+    .topics strong { display: block; margin-bottom: .6rem; }
+    section { scroll-margin-top: 1.25rem; }
+    section + section { margin-top: 2.25rem; border-top: 1px solid var(--line); padding-top: 2.25rem; }
+    details { background: var(--panel); border: 1px solid var(--line); border-radius: .9rem; margin: .6rem 0; }
+    summary { font-weight: 600; list-style: none; cursor: pointer; padding: 1rem 1.2rem; flex-wrap: nowrap; gap: 1rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: ""; margin-left: auto; flex: 0 0 .48rem; height: .48rem; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    details[open] summary::after { transform: rotate(225deg); }
+    details p { padding: 0 1.2rem 1.2rem; margin: 0; }
+    footer { border-top: 1px solid var(--line); font-size: .92rem; margin-bottom: 1.5rem; }
+    @media (max-width: 48rem) {
+      header { justify-content: center; flex-direction: column; gap: .45rem; padding: .85rem 0; }
+      .languages { gap: 0; }
+      .languages a { font-size: .86rem; padding: .65rem clamp(.27rem, 1.5vw, .7rem); }
+      .layout { display: block; margin: 1.5rem 0; }
+      .topics { position: static; margin-bottom: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: .1rem 1rem; }
+      .topics strong { grid-column: 1 / -1; margin: 0; }
+      .topics a { padding: .45rem 0; border-bottom: 1px solid var(--line); font-size: .94rem; }
+      .email { font-size: .9rem; padding: .7rem .55rem; gap: .4rem; }
     }
-    h2 {
-      margin-top: 32px;
-      font-size: 20px;
+    @media (max-width: 23rem) {
+      .languages a { font-size: .8rem; padding-inline: .23rem; }
+      .email svg { display: none; }
+      h1:lang(de) { font-size: 1.36rem; }
+      h1:lang(ja) { font-size: 1.35rem; }
     }
-    h3 {
-      margin: 18px 0 8px;
-      font-size: 16px;
-    }
-    a {
-      color: #c45f2c;
-    }
-    .intro {
-      color: #66564f;
-    }
-    .lang-note {
-      display: inline-flex;
-      margin-top: 12px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: #fff0e7;
-      color: #8f4a25;
-      font-size: 13px;
-    }
-    .updated {
-      margin: 8px 0 0;
-      color: #8b7a72;
-      font-size: 13px;
-    }
-    .card {
-      margin-top: 20px;
-      padding: 20px;
-      border: 1px solid #f1d8ca;
-      border-radius: 12px;
-      background: #fff;
+    @media print {
+      header, footer, .topics, .actions > a:last-child { display: none; }
+      .layout, details > p { display: block; }
+      details::details-content { content-visibility: visible; }
+      h2, h3, summary { break-after: avoid; }
+      .intro { padding: 0; }
     }
   </style>
 </head>
-<body>
+<body id="top">
+  <header>
+    <div class="brand">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#126958"/>
+        <path fill="#fbf4df" d="M8 16h24v13a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z"/>
+        <path fill="#f9c695" d="M6 14 11 8h18l5 6Z"/>
+        <path fill="#126958" d="M20 28c-2-2-6-4-6-6a3.2 3.2 0 0 1 6-1.6 3.2 3.2 0 0 1 6 1.6c0 2-4 4-6 6Z"/>
+      </svg>
+      StockpileApp
+    </div>
+    <nav class="languages" aria-label="Language" lang="en">
+      <a lang="zh-Hans" hreflang="zh-Hans" href="?lang=zh-Hans#zh-Hans">简体中文</a>
+      <a lang="zh-Hant" hreflang="zh-Hant" href="?lang=zh-Hant#zh-Hant">繁體中文</a>
+      <a lang="en" hreflang="en" href="?lang=en#en">English</a>
+      <a lang="de" hreflang="de" href="?lang=de#de">Deutsch</a>
+      <a lang="ja" hreflang="ja" href="?lang=ja#ja">日本語</a>
+    </nav>
+  </header>
   <main>
-    <h1>宝宝囤 StockpileApp Support</h1>
-    <p class="updated">Last updated: August 14, 2026 / 最后更新：2026年8月14日</p>
-    <p class="intro">宝宝囤是一款母婴囤货和宝宝日常记录工具，用于管理库存、补货提醒、宝宝档案、疫苗计划和家庭共享。</p>
-    <p class="intro">StockpileApp is a baby inventory and family care record app for managing household stock, restock reminders, baby profiles, lifestyle vaccine reminders, and iCloud family sharing.</p>
-    <p class="lang-note">本页面提供中文和英文支持信息。This page provides support information in Chinese and English.</p>
 
-    <div class="card">
-      <h2>联系我们 / Contact Us</h2>
-      <p>如需帮助、反馈问题、请求支持或咨询数据删除，请发送邮件至：</p>
-      <p>For questions, bug reports, support requests, or help with data deletion, contact us at:</p>
-      <p><a href="mailto:Stockpilebaby@outlook.com">Stockpilebaby@outlook.com</a></p>
-    </div>
+    <article id="zh-Hans" lang="zh-Hans">
+      <div class="intro">
+        <div class="meta">宝宝囤 3.0.2 (21) · <time datetime="2026-12-19">更新于 2026 年 12 月 19 日</time></div>
+        <h1>帮助与支持</h1>
+        <p>这里可以查找家庭共享、记录、提醒与购买问题的处理方法。来信时请写明 App 版本、系统版本和复现步骤，先遮住姓名、照片、邀请码和付款信息。</p>
+        <div class="actions">
+          <a class="email" href="mailto:Stockpilebaby@outlook.com">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="4"/>
+              <path d="m3 6 9 7 9-7"/>
+            </svg>
+            Stockpilebaby@outlook.com
+          </a>
+          <a class="other" href="./privacy-policy.html?lang=zh-Hans#zh-Hans">隐私政策</a>
+        </div>
+      </div>
+      <div class="layout">
+        <nav class="topics" aria-label="本页目录">
+          <strong>本页目录</strong>
+          <a href="#zh-Hans-1">开始使用</a>
+          <a href="#zh-Hans-2">家庭与 iCloud</a>
+          <a href="#zh-Hans-3">提醒与数据</a>
+          <a href="#zh-Hans-4">高级版与购买</a>
+        </nav>
+        <div>
+          <section id="zh-Hans-1">
+            <h2>开始使用</h2>
+            <details>
+              <summary>在哪里找记录？</summary>
+              <p>在装有 iOS 或 iPadOS 18 及以上版本的 iPhone 或 iPad 上，从「今天」查看照护记录，从「囤货」管理物品和补货，从「家庭」管理成员与协作。找不到记录时，先核对家庭、宝宝和日期。</p>
+            </details>
+            <details>
+              <summary>物品为什么不见了？</summary>
+              <p>检查当前库存范围和已归档物品。归档会保留数量和历史，同时停止该物品的日常提醒，恢复后即可继续管理。补货时间根据历史消耗估算，请核对实际余量和包装有效期。</p>
+            </details>
+            <details>
+              <summary>如何导入订单？</summary>
+              <p>把文字或商品链接分享到宝宝囤，打开 App 处理待导入内容。使用截图时先裁去个人信息。保存前核对商品、数量和归属。截图在本机识别。如果商城不允许读取链接，可以手动录入。</p>
+            </details>
+          </section>
+          <section id="zh-Hans-2">
+            <h2>家庭与 iCloud</h2>
+            <details>
+              <summary>如何加入同一个家庭？</summary>
+              <p>创建者可在「家庭」发送 iCloud 邀请。请使用自己的 Apple 账户打开链接并确认家庭。使用邀请码时，请先提交申请，获批后按提示接受邀请。若邀请码已失效，请申请新码。申请获批后仍需在接收设备核对记录。</p>
+            </details>
+            <details>
+              <summary>两台设备的记录为何不同？</summary>
+              <p>分别检查 iCloud 账户、网络、存储空间和所选家庭。自己的设备请使用同一账户，其他成员请核对是否已接受邀请、共享范围是否包含所需记录。创建者更改范围后需重新打开 iCloud 邀请面板。先在接收端确认，避免直接重置。</p>
+            </details>
+            <details>
+              <summary>家人看不到交接或照片怎么办？</summary>
+              <p>检查交接或待办是否还在私人草稿中，发布前预览目标家庭。照护记录和成长历史需要单独开启共享。排泄照片和成长视频只在本机保存。家庭日志仅反映本机记录，无法完整追溯不同账户的操作。</p>
+            </details>
+          </section>
+          <section id="zh-Hans-3">
+            <h2>提醒与数据</h2>
+            <details>
+              <summary>为什么没收到提醒？</summary>
+              <p>在系统设置中允许宝宝囤发送通知，检查专注模式和 App 内提醒时间。辅食计划还需核对本机的提醒方式。闹钟需要 iOS 26 及以上版本并获得授权。使用日历时，请检查所选日历及事件提醒。</p>
+            </details>
+            <details>
+              <summary>如何使用疫苗计划？</summary>
+              <p>请核对出生日期和所选地区。计划根据地区参考资料提供提醒，实际接种时间请与接种门诊和接种证核对。涉及健康决策，请咨询专业人员。</p>
+            </details>
+            <details>
+              <summary>如何导出或删除数据？</summary>
+              <p>先导出需要保留的记录，再在 App 内逐条删除。「设置 → 数据与隐私 → 数据管理 → 重置本地数据」会清除本机记录，未同步的更改可能永久丢失。已同步内容可能再次出现，请另行检查 iCloud 和共享副本。需要删除协助可来信。</p>
+            </details>
+          </section>
+          <section id="zh-Hans-4">
+            <h2>高级版与购买</h2>
+            <details>
+              <summary>哪些功能免费？</summary>
+              <p>一个宝宝档案、日常照护、库存、待买清单、家庭日志、成长时间线和 CSV 原始资料导出均可免费使用。高级版增加多宝宝、文件导入、PDF 报告、分享卡片、智能补货提醒和月度报告。估算仅供参考，不提供医疗、财务或购买保证。</p>
+            </details>
+            <details>
+              <summary>家庭日志还需要高级版吗？</summary>
+              <p>旧版支持页曾将家庭日志增强列为付费功能。3.0.2 版可免费使用家庭日志。高级版权益跟随购买时使用的 Apple 账户，家庭资料共享不会自动为其他账户解锁高级版。</p>
+            </details>
+            <details>
+              <summary>如何恢复购买或取消续订？</summary>
+              <p>使用原购买账户，在「设置 → 宝宝囤高级版」选择「恢复购买」。终身版为一次性购买，年度订阅会自动续订。如需停止续订，请在当前订阅期结束前至少 24 小时，前往系统「设置 → 你的姓名 → 订阅」选择对应订阅并取消。购买终身版后，也请检查原年度订阅是否仍在续订。</p>
+            </details>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <a class="other" href="./privacy-policy.html?lang=zh-Hans#zh-Hans">隐私政策</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">服务条款</a>
+        <a href="https://www.apple.com/legal/privacy/">Apple 隐私政策</a>
+        <a href="#top">返回顶部 ↑</a>
+      </footer>
+    </article>
 
-    <div class="card">
-      <h2>常见问题</h2>
-      <p><strong>iCloud 同步：</strong>同一 Apple ID 的设备会自动同步；不同 Apple ID 的家庭成员需要通过家庭页发送 iCloud 共享邀请。</p>
-      <p><strong>如何删除数据：</strong>你可以在 App 内删除宝宝、物品和记录，也可以在设置 → 数据管理中重置本机数据。卸载 App 会移除本机数据；iCloud 同步数据可能仍保留在你的 iCloud 账户或共享家庭中，需通过 App 内家庭删除/退出或 iCloud 存储管理另行处理。</p>
-      <p><strong>通知提醒：</strong>请在 iOS 系统设置中允许宝宝囤发送通知，以接收库存、疫苗和称重提醒。</p>
-      <p><strong>疫苗计划：</strong>疫苗计划会根据你选择的地区加载公开参考程序，例如中国大陆国家免疫规划、美国 CDC、英国 NHS/UKHSA 和 WHO 参考信息。它仅用于家庭生活记录和提醒。实际接种请以当地接种机构、接种证和医生建议为准；本功能不接入 HealthKit 或 CareKit。</p>
-      <p><strong>相机/相册权限：</strong>相机用于拍摄宝宝头像和成长里程碑照片；相册用于选择头像、成长照片、视频和订单截图。订单截图仅用于本机文字识别导入物品。当前版本不提供扫码添加物品入口。</p>
-      <p><strong>数据安全：</strong>核心数据保存在本机 Core Data，并可通过 Apple CloudKit 同步；电商链接导入会限制允许域名、关闭 Cookie，并限制响应大小；订单截图导入在设备本机识别，不上传到我们的服务器。</p>
-      <p><strong>本机诊断：</strong>App 可能会在设备本地保存 Apple MetricKit 性能摘要，帮助排查卡顿、崩溃或内存问题。这些摘要不会上传到我们的服务器；只有在你主动选择发送给支持邮箱时，客服才会查看。</p>
-      <p><strong>高级功能：</strong>宝宝囤高级版提供年度自动续期订阅和终身版非消耗型购买。年度订阅会自动续订，除非在当前订阅期结束前至少 24 小时取消；你可以在 Apple ID 订阅管理中取消。购买后可解锁多宝宝管理、家庭日志增强、文件导入与高级导出、智能补货提醒、高级分析与报告，以及待买清单与智能建议；成长时间线、推荐依据和记录充足度对所有用户开放。同一 Apple ID 可恢复购买。高级版权益跟随购买所用 Apple ID；家庭数据共享用于协作管理宝宝用品，和高级版权益共享是两件事。如 Apple 订阅或购买支持家庭共享，请以 App Store 和 Apple ID 设置为准。高级版中的趋势、提醒和建议仅用于家庭生活记录参考，不提供医疗、财务或购买保证。付费页提供隐私政策、服务条款、恢复购买和兑换优惠码入口。</p>
-      <p><strong>HealthKit / CareKit / NFC：</strong>当前版本不使用 HealthKit、CareKit 或 NFC，也没有外部硬件配对流程。</p>
-      <p><strong>远程通知边界：</strong>库存、疫苗、称重等用户提醒均由设备本地通知调度。本 App 不使用自建 APNs 服务端，也不保存 device token；iCloud 同步会使用 Apple CloudKit 所需的系统后台通知。</p>
-    </div>
+    <article id="zh-Hant" lang="zh-Hant">
+      <div class="intro">
+        <div class="meta">寶寶囤 3.0.2 (21) · <time datetime="2026-12-19">更新於 2026 年 12 月 19 日</time></div>
+        <h1>協助與支援</h1>
+        <p>這裡可以查找家庭共享、記錄、提醒與購買問題的處理方法。來信時請寫明 App 版本、系統版本和重現步驟，先遮住姓名、照片、邀請碼和付款資訊。</p>
+        <div class="actions">
+          <a class="email" href="mailto:Stockpilebaby@outlook.com">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="4"/>
+              <path d="m3 6 9 7 9-7"/>
+            </svg>
+            Stockpilebaby@outlook.com
+          </a>
+          <a class="other" href="./privacy-policy.html?lang=zh-Hant#zh-Hant">隱私政策</a>
+        </div>
+      </div>
+      <div class="layout">
+        <nav class="topics" aria-label="本頁目錄">
+          <strong>本頁目錄</strong>
+          <a href="#zh-Hant-1">開始使用</a>
+          <a href="#zh-Hant-2">家庭與 iCloud</a>
+          <a href="#zh-Hant-3">提醒與資料</a>
+          <a href="#zh-Hant-4">高級版與購買</a>
+        </nav>
+        <div>
+          <section id="zh-Hant-1">
+            <h2>開始使用</h2>
+            <details>
+              <summary>在哪裡找記錄？</summary>
+              <p>在裝有 iOS 或 iPadOS 18 及以上版本的 iPhone 或 iPad 上，從「今天」查看照護記錄，從「囤貨」管理物品和補貨，從「家庭」管理成員與協作。找不到記錄時，先核對家庭、寶寶和日期。</p>
+            </details>
+            <details>
+              <summary>物品為什麼不見了？</summary>
+              <p>檢查目前庫存範圍和已封存物品。封存會保留數量和歷史，同時停止該物品的日常提醒，恢復後即可繼續管理。補貨時間根據歷史消耗估算，請核對實際餘量和包裝有效期。</p>
+            </details>
+            <details>
+              <summary>如何匯入訂單？</summary>
+              <p>把文字或商品連結分享到寶寶囤，打開 App 處理待匯入內容。使用截圖時先裁去個人資訊。儲存前核對商品、數量和歸屬。截圖在本機辨識。如果商城不允許讀取連結，可以手動輸入。</p>
+            </details>
+          </section>
+          <section id="zh-Hant-2">
+            <h2>家庭與 iCloud</h2>
+            <details>
+              <summary>如何加入同一個家庭？</summary>
+              <p>建立者可在「家庭」傳送 iCloud 邀請。請使用自己的 Apple 帳戶打開連結並確認家庭。使用邀請碼時，請先提交申請，通過審核後按提示接受邀請。若邀請碼已失效，請申請新碼。申請通過審核後仍需在接收裝置核對記錄。</p>
+            </details>
+            <details>
+              <summary>兩台裝置的記錄為何不同？</summary>
+              <p>分別檢查 iCloud 帳戶、網路、儲存空間和所選家庭。自己的裝置請使用同一帳戶，其他成員請核對是否已接受邀請、共享範圍是否包含所需記錄。建立者變更範圍後需重新打開 iCloud 邀請面板。先在接收端確認，避免直接重設。</p>
+            </details>
+            <details>
+              <summary>家人看不到交接或照片怎麼辦？</summary>
+              <p>檢查交接或待辦是否還在私人草稿中，發佈前預覽目標家庭。照護記錄和成長歷史需要單獨開啟共享。排泄照片和成長影片只在本機儲存。家庭日誌僅反映本機記錄，無法完整追溯不同帳戶的操作。</p>
+            </details>
+          </section>
+          <section id="zh-Hant-3">
+            <h2>提醒與資料</h2>
+            <details>
+              <summary>為什麼沒收到提醒？</summary>
+              <p>在系統設定中允許寶寶囤傳送通知，檢查專注模式和 App 內提醒時間。副食品計劃還需核對本機的提醒方式。鬧鐘需要 iOS 26 及以上版本並獲得授權。使用行事曆時，請檢查所選行事曆及事件提醒。</p>
+            </details>
+            <details>
+              <summary>如何使用疫苗計劃？</summary>
+              <p>請核對出生日期和所選地區。計劃根據地區參考資料提供提醒，實際接種時間請與接種門診和接種證核對。涉及健康決策，請諮詢專業人員。</p>
+            </details>
+            <details>
+              <summary>如何匯出或刪除資料？</summary>
+              <p>先匯出需要保留的記錄，再在 App 內逐條刪除。「設定 → 資料與隱私 → 資料管理 → 重設本機資料」會清除本機記錄，未同步的變更可能永久丟失。已同步內容可能再次出現，請另行檢查 iCloud 和共享副本。需要刪除協助可來信。</p>
+            </details>
+          </section>
+          <section id="zh-Hant-4">
+            <h2>高級版與購買</h2>
+            <details>
+              <summary>哪些功能免費？</summary>
+              <p>一個寶寶檔案、日常照護、庫存、待買清單、家庭日誌、成長時間線和 CSV 原始資料匯出均可免費使用。高級版增加多寶寶、檔案匯入、PDF 報告、分享卡片、智慧補貨提醒和月度報告。估算僅供參考，不提供醫療、財務或購買保證。</p>
+            </details>
+            <details>
+              <summary>家庭日誌還需要高級版嗎？</summary>
+              <p>舊版支援頁曾將家庭日誌增強列為付費功能。3.0.2 版可免費使用家庭日誌。高級版權益跟隨購買時使用的 Apple 帳戶，家庭資料共享不會自動為其他帳戶解鎖高級版。</p>
+            </details>
+            <details>
+              <summary>如何恢復購買或取消續訂？</summary>
+              <p>使用原購買帳戶，在「設定 → 寶寶囤高級版」選擇「恢復購買」。終身版為一次性購買，年度訂閱會自動續訂。如需停止續訂，請在當期訂閱結束前至少 24 小時，前往系統「設定 → 你的姓名 → 訂閱」選擇對應訂閱並取消。購買終身版後，也請檢查原年度訂閱是否仍在續訂。</p>
+            </details>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <a class="other" href="./privacy-policy.html?lang=zh-Hant#zh-Hant">隱私政策</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">服務條款</a>
+        <a href="https://www.apple.com/legal/privacy/">Apple 隱私政策</a>
+        <a href="#top">返回頂部 ↑</a>
+      </footer>
+    </article>
 
-    <div class="card">
-      <h2>Frequently Asked Questions</h2>
-      <p><strong>iCloud sync:</strong> Devices signed in with the same Apple ID can sync automatically through iCloud. Family members using different Apple IDs need to accept an iCloud sharing invitation from the Family page.</p>
-      <p><strong>How can I delete data:</strong> You can delete babies, items, and records inside the app, or use Settings → Data Management to reset local data. Uninstalling the app removes local app data from this device; iCloud-synced data may remain in your iCloud account or shared family until you delete the family, leave the family, or manage iCloud storage separately.</p>
-      <p><strong>Notifications:</strong> Please allow StockpileApp notifications in iOS Settings to receive local reminders for inventory, vaccine schedules, baby weight checks, and daily care tasks.</p>
-      <p><strong>Vaccine schedule:</strong> Vaccine schedules load public reference information for the region you choose, such as China's National Immunization Program, the U.S. CDC, the UK NHS/UKHSA, and WHO reference information. They are for family lifestyle records and reminders only. Actual vaccination timing should follow your local vaccination provider, vaccination record, and doctor's advice. This feature does not use HealthKit or CareKit.</p>
-      <p><strong>Camera and photo library permissions:</strong> Camera access is used only for taking baby profile photos and milestone photos. Photo library access is used only for selecting baby photos, milestone photos, videos, and order screenshots. Order screenshots are used for on-device text recognition when importing items. The current version does not provide a barcode or QR-code item scanning entry.</p>
-      <p><strong>Data safety:</strong> Core app data is stored with Core Data on the device and may sync through Apple CloudKit. E-commerce link import is limited to allowed domains, uses an ephemeral session without cookies, and limits response size. Order screenshot import is processed on device and is not uploaded to our servers. Please do not paste or select content containing passwords, payment details, ID numbers, or other sensitive information.</p>
-      <p><strong>Local diagnostics:</strong> The app may store Apple MetricKit performance summaries locally on your device to help diagnose hangs, crashes, or memory issues. These summaries are not uploaded to our servers and are only reviewed by support if you choose to send them to us.</p>
-      <p><strong>Premium features:</strong> Baby Stockpile Premium offers an annual auto-renewable subscription and a lifetime non-consumable purchase. The annual subscription renews automatically unless canceled at least 24 hours before the end of the current subscription period. You can cancel in Apple ID subscription management. Premium unlocks multiple baby profiles, enhanced family logs, file import and advanced export, smart restock reminders, advanced analysis and reports, and the shopping list and smart suggestions. Growth Timeline, recommendation reasoning, and record sufficiency remain available to all users. Purchases can be restored with the same Apple ID. Premium entitlement follows the purchasing Apple ID. Family data sharing is for collaborative baby and inventory management and is separate from Premium entitlement sharing. If Apple subscription or purchase sharing is available, App Store and Apple ID settings are the source of truth. Premium trends, reminders, and suggestions are for family lifestyle tracking only and do not provide medical, financial, or purchase guarantees. The paywall includes Privacy Policy, Terms of Use, Restore Purchases, and Redeem Offer Code links.</p>
-      <p><strong>HealthKit / CareKit / NFC:</strong> The current version does not use HealthKit, CareKit, CoreNFC, NFC tags, or any external hardware pairing workflow.</p>
-      <p><strong>Remote notification boundary:</strong> User reminders for inventory, vaccine schedules, weight checks, and summaries are scheduled locally on the device. The app does not operate a custom APNs server and does not store device tokens. iCloud sync may use Apple CloudKit system background notifications required by Apple's CloudKit framework.</p>
-    </div>
+    <article id="en" lang="en">
+      <div class="intro">
+        <div class="meta">Stockpile Baby 3.0.2 (21) · <time datetime="2026-12-19">Updated December 19, 2026</time></div>
+        <h1>Support</h1>
+        <p>Find help with family sharing, missing records, reminders and purchases. If you email us, include your app and system versions and steps to reproduce the issue. Remove names, photos, invite codes and payment details.</p>
+        <div class="actions">
+          <a class="email" href="mailto:Stockpilebaby@outlook.com">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="4"/>
+              <path d="m3 6 9 7 9-7"/>
+            </svg>
+            Stockpilebaby@outlook.com
+          </a>
+          <a class="other" href="./privacy-policy.html?lang=en#en">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="layout">
+        <nav class="topics" aria-label="On this page">
+          <strong>On this page</strong>
+          <a href="#en-1">Getting started</a>
+          <a href="#en-2">Family and iCloud</a>
+          <a href="#en-3">Reminders and data</a>
+          <a href="#en-4">Premium and billing</a>
+        </nav>
+        <div>
+          <section id="en-1">
+            <h2>Getting started</h2>
+            <details>
+              <summary>Where do I find my records?</summary>
+              <p>On iPhone or iPad with iOS or iPadOS 18 or later, open Today for care records, Stockpile for items and restocking, and Family for members and collaboration. If something is missing, first check the selected family, baby and date.</p>
+            </details>
+            <details>
+              <summary>Why does an item disappear?</summary>
+              <p>Check the inventory scope and archived items. Archiving preserves quantities and history but removes the item from active reminders. Restore it to track it again. Restock estimates depend on past usage. Check remaining stock and the expiry date on the package.</p>
+            </details>
+            <details>
+              <summary>How do I import an order?</summary>
+              <p>Share text or a product link to the app, then open it to review pending imports. For screenshots, crop out personal details. Check the item, quantity and destination before saving. Screenshot recognition runs locally. If a shop blocks link lookup, enter the item manually.</p>
+            </details>
+          </section>
+          <section id="en-2">
+            <h2>Family and iCloud</h2>
+            <details>
+              <summary>How do we join the same family?</summary>
+              <p>On Family, the owner can send an iCloud invitation. Open the link with your own Apple Account and confirm the family. If using a code, submit a request and follow the invitation after approval. Ask for a new code if it expires. Approval alone does not confirm that records have arrived.</p>
+            </details>
+            <details>
+              <summary>Why do our devices show different data?</summary>
+              <p>Check the iCloud account, network, storage and selected family on each device. For your own devices, use the same account. For other members, check invitation acceptance and sharing scope. Ask the owner to reopen the iCloud invitation panel after changes. Verify on the receiving device before resetting anything.</p>
+            </details>
+            <details>
+              <summary>Why can’t someone see my handoff or photos?</summary>
+              <p>Check whether the task or handoff is still a private draft. Preview the destination family before publishing. Care and growth history are optional. Diaper photos and milestone videos remain local. A local family log is not a complete history across accounts.</p>
+            </details>
+          </section>
+          <section id="en-3">
+            <h2>Reminders and data</h2>
+            <details>
+              <summary>Why didn’t a reminder arrive?</summary>
+              <p>Allow notifications in system Settings, check Focus and review the reminder time in the app. For food plans, check the channel on this device. Alarms need iOS 26 or later and permission. For calendar events, check the selected calendar and its alerts.</p>
+            </details>
+            <details>
+              <summary>How should I use the vaccine plan?</summary>
+              <p>Check the baby’s birth date and chosen region. The schedule is a reminder based on regional references. Confirm dates with your vaccination provider and official record. For health decisions, consult a qualified professional.</p>
+            </details>
+            <details>
+              <summary>How do I export or delete data?</summary>
+              <p>Export needed records first. Delete individual entries in the app. Settings → Data &amp; Privacy → Data Management → Reset Local Data clears local records. Unsynced changes may be lost permanently. Synced data may return. Check iCloud and shared copies separately. Email us for deletion help.</p>
+            </details>
+          </section>
+          <section id="en-4">
+            <h2>Premium and billing</h2>
+            <details>
+              <summary>Which features are free?</summary>
+              <p>One baby profile, everyday care, inventory, shopping lists, family logs, Growth Timeline and raw CSV export are free. Premium adds multiple profiles, file import, PDF reports, share cards, smart restock reminders and monthly reports. Estimates do not provide medical, financial, or purchase guarantees.</p>
+            </details>
+            <details>
+              <summary>Do family logs still require Premium?</summary>
+              <p>An earlier version of this page said “Premium unlocks multiple baby profiles, enhanced family logs, file import …”. In 3.0.2, you can use family logs without a subscription. Premium entitlement follows the purchasing Apple ID. Sharing family records does not grant Premium to another account.</p>
+            </details>
+            <details>
+              <summary>How do I restore or cancel?</summary>
+              <p>In Settings → Baby Stockpile Premium, choose Restore Purchases with the original Apple Account. The lifetime purchase is a one-time purchase. The annual subscription renews automatically. To avoid a renewal charge, cancel at least 24 hours before the current period ends. Open system Settings → your name → Subscriptions and select the subscription to cancel. Check this even after buying lifetime access.</p>
+            </details>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <a class="other" href="./privacy-policy.html?lang=en#en">Privacy Policy</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
+        <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </article>
 
-    <div class="card">
-      <h2>隐私政策 / Privacy Policy</h2>
-      <p><a href="./privacy-policy.html">查看隐私政策</a></p>
-      <p><a href="./privacy-policy.html">View the Privacy Policy</a></p>
-    </div>
+    <article id="de" lang="de">
+      <div class="intro">
+        <div class="meta">Baby Stockpile 3.0.2 (21) · <time datetime="2026-12-19">Aktualisiert am 19. Dezember 2026</time></div>
+        <h1>Hilfe und Support</h1>
+        <p>Hier findest du Hilfe zu Freigaben, fehlenden Einträgen, Erinnerungen und Käufen. Nenne uns bei Anfragen die App- und Systemversion und beschreibe die einzelnen Schritte. Entferne Namen, Fotos, Einladungscodes und Zahlungsdaten.</p>
+        <div class="actions">
+          <a class="email" href="mailto:Stockpilebaby@outlook.com">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="4"/>
+              <path d="m3 6 9 7 9-7"/>
+            </svg>
+            Stockpilebaby@outlook.com
+          </a>
+          <a class="other" href="./privacy-policy.html?lang=de#de">Datenschutzerklärung</a>
+        </div>
+      </div>
+      <div class="layout">
+        <nav class="topics" aria-label="Auf dieser Seite">
+          <strong>Auf dieser Seite</strong>
+          <a href="#de-1">Erste Schritte</a>
+          <a href="#de-2">Familie und iCloud</a>
+          <a href="#de-3">Erinnerungen und Daten</a>
+          <a href="#de-4">Premium und Käufe</a>
+        </nav>
+        <div>
+          <section id="de-1">
+            <h2>Erste Schritte</h2>
+            <details>
+              <summary>Wo finde ich meine Einträge?</summary>
+              <p>Ab iOS oder iPadOS 18 findest du unter „Heute“ die Pflegeeinträge, unter „Vorräte“ Artikel und Nachkäufe und unter „Familie“ Mitglieder und gemeinsame Aufgaben. Prüfe bei fehlenden Einträgen zuerst Familie, Baby und Datum.</p>
+            </details>
+            <details>
+              <summary>Warum fehlt ein Artikel?</summary>
+              <p>Prüfe den gewählten Bestand und das Archiv. Archivierte Artikel behalten Menge und Verlauf, lösen aber keine laufenden Erinnerungen aus. Du kannst sie wiederherstellen. Nachkaufzeiten sind Schätzungen aus dem bisherigen Verbrauch. Prüfe den tatsächlichen Vorrat und das Datum auf der Packung.</p>
+            </details>
+            <details>
+              <summary>Wie importiere ich eine Bestellung?</summary>
+              <p>Teile Text oder einen Produktlink mit der App und prüfe dort die wartenden Importe. Schneide persönliche Angaben auf Screenshots weg. Die Texterkennung erfolgt lokal. Prüfe Artikel, Menge und Zuordnung vor dem Speichern. Sperrt ein Shop den Abruf, kannst du den Artikel manuell eingeben.</p>
+            </details>
+          </section>
+          <section id="de-2">
+            <h2>Familie und iCloud</h2>
+            <details>
+              <summary>Wie trete ich einer Familie bei?</summary>
+              <p>Wer die Familie erstellt hat, kann unter „Familie“ eine iCloud-Einladung senden. Öffne den Link mit deinem eigenen Apple Account und bestätige die Familie. Bei einem Code stellst du zuerst eine Anfrage und folgst nach Freigabe der Einladung. Bitte bei abgelaufenen Codes um Ersatz. Prüfe den Empfang der Daten auf deinem Gerät.</p>
+            </details>
+            <details>
+              <summary>Warum zeigen Geräte verschiedene Daten?</summary>
+              <p>Prüfe auf beiden Geräten iCloud-Konto, Verbindung, Speicherplatz und Familie. Nutze für eigene Geräte dasselbe Konto. Prüft bei anderen Mitgliedern die Annahme der Einladung und den Freigabeumfang. Nach Änderungen muss die Person, die die Familie erstellt hat, das iCloud-Einladungsfenster erneut öffnen. Prüfe den Empfang vor jedem Zurücksetzen.</p>
+            </details>
+            <details>
+              <summary>Warum fehlen Übergaben oder Fotos?</summary>
+              <p>Prüfe, ob die Übergabe oder Aufgabe noch ein privater Entwurf ist. Kontrolliere vor dem Veröffentlichen die Familie in der Vorschau. Pflege- und Entwicklungsverlauf sind optional. Windelfotos und Meilensteinvideos bleiben lokal. Das lokale Familienprotokoll bildet nicht alle Aktivitäten anderer Konten ab.</p>
+            </details>
+          </section>
+          <section id="de-3">
+            <h2>Erinnerungen und Daten</h2>
+            <details>
+              <summary>Warum fehlt eine Erinnerung?</summary>
+              <p>Erlaube Mitteilungen in den Systemeinstellungen. Prüfe den Fokus und die Uhrzeit in der App. Prüfe für Beikost den Erinnerungsweg auf diesem Gerät. Wecker benötigen mindestens iOS 26 und eine Freigabe. Kontrolliere bei Terminen den Kalender und die Hinweise zum Ereignis.</p>
+            </details>
+            <details>
+              <summary>Wie nutze ich den Impfplan?</summary>
+              <p>Prüfe Geburtsdatum und Region. Der Plan erinnert anhand regionaler Referenzen an Termine. Gleiche diese mit der Impfstelle und dem Impfpass ab. Wende dich bei Gesundheitsfragen an medizinisches Fachpersonal.</p>
+            </details>
+            <details>
+              <summary>Wie exportiere oder lösche ich Daten?</summary>
+              <p>Exportiere zuerst wichtige Einträge. Einzelne Einträge kannst du in der App löschen. „Einstellungen → Daten &amp; Datenschutz → Datenverwaltung → Lokale Daten zurücksetzen“ löscht lokale Einträge. Nicht synchronisierte Änderungen können unwiederbringlich verloren gehen. Prüfe iCloud und freigegebene Kopien separat. Synchronisierte Daten können wieder erscheinen. Bei Fragen zur Löschung helfen wir per E-Mail.</p>
+            </details>
+          </section>
+          <section id="de-4">
+            <h2>Premium und Käufe</h2>
+            <details>
+              <summary>Was ist kostenlos?</summary>
+              <p>Ein Babyprofil, tägliche Pflege, Vorräte, Einkaufsliste, Familienprotokoll, Entwicklungsverlauf und CSV-Rohdatenexport sind kostenlos. Premium ergänzt weitere Profile, Dateiimport, PDF-Berichte, Bildkarten, intelligente Nachkauferinnerungen und Monatsberichte. Schätzungen bieten keine medizinischen, finanziellen oder kaufbezogenen Garantien.</p>
+            </details>
+            <details>
+              <summary>Brauche ich Premium für das Familienprotokoll?</summary>
+              <p>Früher führte diese Seite erweiterte Familienprotokolle als kostenpflichtig auf. In 3.0.2 kannst du das Protokoll kostenlos nutzen. Premium ist an den Apple Account des Kaufs gebunden. Das Teilen von Familiendaten schaltet Premium für andere Konten nicht automatisch frei.</p>
+            </details>
+            <details>
+              <summary>Wie stelle ich Käufe wieder her oder kündige?</summary>
+              <p>Wähle mit dem ursprünglichen Apple Account „Einstellungen → Baby Stockpile Premium → Käufe wiederherstellen“. Die lebenslange Lizenz ist ein Einmalkauf. Das Jahresabo verlängert sich automatisch. Kündige mindestens 24 Stunden vor Ablauf des aktuellen Zeitraums, um eine Verlängerung zu vermeiden. Wähle in den Systemeinstellungen unter deinem Namen „Abonnements“ und kündige das betreffende Abo. Prüfe es auch nach dem Kauf der lebenslangen Lizenz.</p>
+            </details>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <a class="other" href="./privacy-policy.html?lang=de#de">Datenschutzerklärung</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Nutzungsbedingungen</a>
+        <a href="https://www.apple.com/legal/privacy/">Apple-Datenschutzrichtlinie</a>
+        <a href="#top">Nach oben ↑</a>
+      </footer>
+    </article>
+
+    <article id="ja" lang="ja">
+      <div class="intro">
+        <div class="meta">Baby Stockpile 3.0.2 (21) · <time datetime="2026-12-19">2026年12月19日更新</time></div>
+        <h1>サポート</h1>
+        <p>家族共有、記録、リマインダー、購入についてご案内します。お問い合わせにはアプリとOSのバージョン、問題が起きた手順をお書きください。名前、写真、招待コード、支払い情報は除いてください。</p>
+        <div class="actions">
+          <a class="email" href="mailto:Stockpilebaby@outlook.com">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="4"/>
+              <path d="m3 6 9 7 9-7"/>
+            </svg>
+            Stockpilebaby@outlook.com
+          </a>
+          <a class="other" href="./privacy-policy.html?lang=ja#ja">プライバシーポリシー</a>
+        </div>
+      </div>
+      <div class="layout">
+        <nav class="topics" aria-label="目次">
+          <strong>目次</strong>
+          <a href="#ja-1">使い始める</a>
+          <a href="#ja-2">家族とiCloud</a>
+          <a href="#ja-3">通知とデータ</a>
+          <a href="#ja-4">プレミアムと購入</a>
+        </nav>
+        <div>
+          <section id="ja-1">
+            <h2>使い始める</h2>
+            <details>
+              <summary>記録はどこにありますか？</summary>
+              <p>iOSまたはiPadOS 18以降のiPhoneとiPadで、「今日」からケア記録、「ストック」から在庫と補充、「家族」からメンバーと共同作業を確認できます。見つからないときは家族、赤ちゃん、日付の選択を確認してください。</p>
+            </details>
+            <details>
+              <summary>物品が見つかりません</summary>
+              <p>在庫の表示範囲とアーカイブを確認してください。アーカイブすると数量と履歴は残り、通常のリマインダーから外れます。戻すと再び管理できます。補充時期は過去の消費量からの推定です。実際の残量と包装の期限をご確認ください。</p>
+            </details>
+            <details>
+              <summary>注文を取り込むには？</summary>
+              <p>テキストや商品リンクをアプリに共有し、アプリを開いて取り込み待ちの内容を確認します。画像は個人情報を切り取ってください。文字認識は端末で行います。保存前に商品、数量、保存先を確認し、サイトが読み込みを拒否する場合は手入力してください。</p>
+            </details>
+          </section>
+          <section id="ja-2">
+            <h2>家族とiCloud</h2>
+            <details>
+              <summary>同じ家族に参加するには？</summary>
+              <p>作成者が「家族」からiCloudの招待を送ります。自分のApple Accountでリンクを開き、家族を確認して参加します。コードの場合は申請し、承認後に招待の案内に従ってください。期限切れの場合は再発行を依頼してください。承認後も受信側の端末で記録を確認してください。</p>
+            </details>
+            <details>
+              <summary>端末ごとに記録が違います</summary>
+              <p>各端末のiCloudアカウント、通信、空き容量、選択中の家族を確認してください。自分の端末では同じアカウントを使います。ほかのメンバーは招待の受諾状況と共有範囲を確認します。範囲の変更後は作成者がiCloudの招待画面を開き直してください。リセットする前に受信側で確認しましょう。</p>
+            </details>
+            <details>
+              <summary>家族に引き継ぎや写真が表示されません</summary>
+              <p>引き継ぎやタスクが個人の下書きのままか確認し、公開前に宛先の家族をプレビューで確認します。ケアや成長の履歴は共有の設定が必要です。排泄の写真と成長動画は端末内に限られます。家族ログに別のアカウントの全操作が残るわけではありません。</p>
+            </details>
+          </section>
+          <section id="ja-3">
+            <h2>通知とデータ</h2>
+            <details>
+              <summary>リマインダーが届きません</summary>
+              <p>端末の設定で通知を許可し、集中モードとアプリの通知時刻を確認してください。離乳食の予定はこの端末の通知方法も確認します。アラームにはiOS 26以降と許可が必要です。カレンダーの場合は保存先と予定の通知設定を確認してください。</p>
+            </details>
+            <details>
+              <summary>予防接種の予定はどう使いますか？</summary>
+              <p>生年月日と地域を確認してください。予定は地域の資料を参考にしたリマインダーです。実際の日程は接種機関や接種記録で確認し、健康上の判断は専門家にご相談ください。</p>
+            </details>
+            <details>
+              <summary>データを書き出したり削除したりするには？</summary>
+              <p>必要な記録を先に書き出し、個々の記録はアプリで削除します。「設定 → データとプライバシー → データ管理 → ローカルデータをリセット」で端末の記録が消えます。未同期の変更は復元できない場合があります。同期済みの記録は再表示されることがあります。iCloudと共有先も確認してください。削除のご相談はメールで承ります。</p>
+            </details>
+          </section>
+          <section id="ja-4">
+            <h2>プレミアムと購入</h2>
+            <details>
+              <summary>無料の範囲は？</summary>
+              <p>赤ちゃん1人のプロフィール、日々のケア、在庫、買い物リスト、家族ログ、成長タイムライン、元データのCSV書き出しは無料です。プレミアムでは複数のプロフィール、ファイル取り込み、PDFレポート、共有カード、スマート補充通知、月次レポートが使えます。推定値は医療、金銭、購入に関する結果を保証しません。</p>
+            </details>
+            <details>
+              <summary>家族ログにはプレミアムが必要ですか？</summary>
+              <p>以前はこのページで家族ログの拡張を有料と案内していました。3.0.2では家族ログは無料です。プレミアムは購入時のApple Accountに紐づきます。家族の記録を共有しても、ほかのアカウントで自動的に有効にはなりません。</p>
+            </details>
+            <details>
+              <summary>購入の復元や解約は？</summary>
+              <p>購入時のApple Accountで「設定 → Baby Stockpile Premium → 購入を復元」を選びます。永久版は買い切りで、年間プランは自動更新です。更新を止めるには、現在の契約期間が終了する24時間以上前に、端末の「設定 → 自分の名前 → サブスクリプション」で対象を選び、キャンセルしてください。永久版の購入後も年間プランが継続中か確認してください。</p>
+            </details>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <a class="other" href="./privacy-policy.html?lang=ja#ja">プライバシーポリシー</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約</a>
+        <a href="https://www.apple.com/legal/privacy/">Appleのプライバシーポリシー</a>
+        <a href="#top">先頭に戻る ↑</a>
+      </footer>
+    </article>
   </main>
+  <script>
+    // Without JavaScript the links jump to the complete translated articles below.
+    const languages = [...document.querySelectorAll('.languages a')];
+    const supported = languages.map(link => link.lang);
+    function matchLanguage(tag) {
+      const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
+      if (base !== 'zh') return supported.find(lang => lang === base);
+      if (parts.includes('hans')) return 'zh-Hans';
+      return parts.some(part => ['hant', 'tw', 'hk', 'mo'].includes(part)) ? 'zh-Hant' : 'zh-Hans';
+    }
+
+    const key = 'stockpile.support.language';
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    const requested = new URLSearchParams(location.search).get('lang');
+    const target = document.getElementById(location.hash.slice(1))?.closest('article');
+    const preferred = navigator.languages || [navigator.language];
+    const chosen = [requested, target?.lang, saved, ...preferred].filter(Boolean)
+      .map(matchLanguage).find(Boolean) || 'en';
+
+    document.documentElement.lang = chosen;
+    for (const article of document.querySelectorAll('article')) {
+      article.hidden = article.lang !== chosen;
+      if (!article.hidden) document.title = article.querySelector('h1').textContent + ' · StockpileApp';
+    }
+    for (const link of languages) {
+      if (link.lang === chosen) link.setAttribute('aria-current', 'true');
+      link.hash = '';
+      link.addEventListener('click', () => {
+        try { localStorage.setItem(key, link.lang); } catch {}
+      });
+    }
+    for (const link of document.querySelectorAll('.other')) link.hash = '';
+  </script>
 </body>
 </html>
